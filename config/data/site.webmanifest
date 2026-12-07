@@ -1,0 +1,9 @@
+{
+  "name": "CVBuildr Pro",
+  "short_name": "CVBuildr",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#2563eb",
+  "description": "JSON-backed CV editor, design gallery, and A4 Studio canvas workspace."
+}

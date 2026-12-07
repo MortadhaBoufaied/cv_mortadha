@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Design Gallery</title>
+  <meta name="description" content="Choose curated resume designs, recommended layouts, and generated visual directions for the selected resume.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='40' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ECV%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=3.7.14">
+  <link rel="stylesheet" href="css/templates.css?v=3.7.16">
+  <link rel="stylesheet" href="css/stitch-enhancements.css?v=3.7.14">
+  <link rel="stylesheet" href="css/gallery-reference.css?v=3.7.14">
+  <link rel="stylesheet" href="css/components.css?v=3.7.14">
+  <link rel="stylesheet" href="css/theme.css?v=3.7.14">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">CV</span><b>CVBuildr</b></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="editor.html">Studio</a>
+      <a href="design-gallery.html">Designs</a>
+      <a href="review.html">Review</a>
+      <a data-auth-only href="projects.html">Drafts</a>
+      <a data-admin-only href="admin.html">Admin</a>
+      <a id="accountNav" href="account.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="gallery-shell" id="mainContent">
+    <section class="gallery-header">
+      <div>
+        <p class="eyebrow">Templates</p>
+        <h1>Find a design that fits your story</h1>
+        <p class="muted-line">Browse distinct, professional designs, preview any of them full size, and compare two side by side before you apply one. Your text stays the same.</p>
+      </div>
+      <div class="dashboard-actions">
+        <a class="btn primary" id="currentProjectLink" href="editor.html">Continue editing</a>
+      </div>
+    </section>
+
+    <section class="favorite-designs-section">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Examples</p>
+          <h2>Complete CV examples</h2>
+          <p class="muted-line">Start from a complete sample and replace the text with yours. Your own CVs are never changed.</p>
+        </div>
+      </div>
+      <div id="exampleDesignGrid" class="generated-grid favorite-design-grid"></div>
+    </section>
+
+
+
+    <section class="gallery-controls">
+      <label class="gallery-search">Search<input id="designSearch" type="search" placeholder="Search by name, style or layout"></label>
+      <label hidden>Collection<select id="collectionFilter"><option value="curated">Curated 50</option><option value="all">All 50</option></select></label>
+      <label>Layout<select id="layoutFilter"><option value="">All layouts</option></select></label>
+      <label>Style<select id="styleFilter"><option value="">All styles</option></select></label>
+      <label>Type<select id="atsFilter"><option value="">ATS &amp; visual</option><option value="ats">ATS-friendly</option><option value="visual">Visual</option></select></label>
+    </section>
+
+    <section class="gallery-results">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Results</p>
+          <h2 id="designCount" aria-live="polite">Loading designs...</h2>
+        </div>
+      </div>
+      <div id="generatedDesignGrid" class="generated-grid"></div>
+      <button class="btn full gallery-load-more" id="loadMoreDesigns" type="button">Load more designs</button>
+    </section>
+    <section class="gallery-compare-tray" id="galleryCompareTray" hidden aria-live="polite">
+      <div><strong id="galleryCompareCount">0 of 2 designs selected</strong><span id="galleryCompareNames">Choose two cards to compare.</span></div>
+      <button class="btn" type="button" id="clearGalleryCompare">Clear</button>
+      <button class="btn primary" type="button" id="openGalleryCompare" disabled>Compare selected</button>
+    </section>
+  </main>
+
+  <dialog class="gallery-dialog" id="designPreviewDialog" aria-labelledby="designPreviewTitle">
+    <div class="gallery-dialog-head"><div><p class="eyebrow">Design preview</p><h2 id="designPreviewTitle">CV design</h2><p id="designPreviewMeta" class="muted-line"></p></div><button class="gallery-dialog-close" type="button" data-close-gallery-dialog aria-label="Close preview">×</button></div>
+    <div id="designPreviewContent" class="gallery-dialog-preview"></div>
+    <div class="gallery-dialog-actions"><button class="btn" type="button" data-close-gallery-dialog>Close</button><button class="btn primary" id="usePreviewDesign" type="button">Use this design</button></div>
+  </dialog>
+  <dialog class="gallery-dialog gallery-compare-dialog" id="designCompareDialog" aria-labelledby="designCompareTitle">
+    <div class="gallery-dialog-head"><div><p class="eyebrow">Side-by-side</p><h2 id="designCompareTitle">Compare designs</h2><p class="muted-line">Compare layout, structure and visual direction using the same sample CV.</p></div><button class="gallery-dialog-close" type="button" data-close-gallery-dialog aria-label="Close comparison">×</button></div>
+    <div id="designCompareContent" class="gallery-compare-content"></div>
+    <div class="gallery-dialog-actions"><button class="btn" type="button" data-close-gallery-dialog>Close</button></div>
+  </dialog>
+
+  <script src="js/services/data.js?v=3.7.14"></script>
+  <script src="js/services/cv_utils.js?v=3.7.14"></script>
+  <script src="js/services/account_utils.js?v=3.7.14"></script>
+  <script src="js/models/designs.generated.js?v=3.7.14"></script>
+  <script src="js/services/project_utils.js?v=3.7.14"></script>
+  <script src="js/views/renderer.js?v=3.7.27"></script>
+  <script src="js/controllers/design_gallery.js?v=3.7.14"></script>
+  <script src="js/navigation.js?v=3.7.14"></script>
+  <script src="js/views/stitch-enhancements.js?v=3.7.14" defer></script>
+</body>
+</html>

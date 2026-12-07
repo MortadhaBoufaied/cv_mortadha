@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVBuildr Account</title>
+  <meta name="description" content="Login, register, and reset a CVBuildr account.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='40' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ECV%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=3.7.14">
+  <link rel="stylesheet" href="css/stitch-enhancements.css?v=3.7.14">
+  <link rel="stylesheet" href="css/components.css?v=3.7.14">
+  <link rel="stylesheet" href="css/theme.css?v=3.7.14">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">CV</span><b>CVBuildr</b></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="editor.html">Studio</a>
+      <a href="design-gallery.html">Designs</a>
+      <a href="review.html">Review</a>
+      <a data-auth-only href="projects.html">Drafts</a>
+      <a data-admin-only href="admin.html">Admin</a>
+      <a id="accountNav" href="account.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="account-page" id="mainContent">
+    <section class="account-signed panel" id="signedInPanel" hidden>
+      <div class="account-avatar" id="accountInitials">CV</div>
+      <div class="account-signed-copy">
+        <p class="eyebrow">Account</p>
+        <h1 id="accountNameDisplay">Account</h1>
+        <p id="accountEmailDisplay" class="muted-line"></p>
+        <span class="role-pill" id="accountRoleDisplay">USER</span>
+      </div>
+      <div class="account-signed-actions">
+        <a class="btn primary" href="projects.html">Open saved drafts</a>
+        <a class="btn" href="editor.html">Create or edit CV</a>
+        <a class="btn" data-admin-only href="admin.html">Admin panel</a>
+        <button class="btn danger" id="signOutButton" type="button">Sign out</button>
+      </div>
+      <section class="session-draft-offer" id="sessionDraftOffer" role="status" aria-live="polite" hidden>
+        <div>
+          <strong id="sessionDraftName">A session CV is available.</strong>
+          <p>Your session draft remains in this tab until the tab closes. Import it or continue editing it here.</p>
+        </div>
+        <button class="btn primary" type="button" id="sessionDraftAction">Import session CV</button>
+        <a class="btn primary" id="openImportedDraft" href="editor.html" hidden>Open imported CV</a>
+        <a class="btn" id="continueSessionDraft" href="editor.html" hidden>Continue editing in this session</a>
+      </section>
+    </section>
+
+    <section class="auth-shell" id="guestAuthPanel">
+      <div class="auth-intro">
+        <p class="eyebrow">Your account</p>
+        <h1>Keep your CVs safe</h1>
+        <p>Sign in to save your drafts, designs and colors to your account and pick up on any device. Guest work is lost when you close the browser.</p>
+        <p class="session-login-notice" id="sessionDraftLoginNotice" role="status" hidden><strong id="sessionDraftLoginName">Your session CV</strong> is saved only in this tab. After you sign in or create an account, you can choose how to save it.</p>
+        <ul class="hero-points auth-points" aria-label="Account benefits">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Saved drafts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Designs you tried</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Password recovery</li>
+        </ul>
+        <div class="auth-secondary-actions">
+          <a class="btn" id="continueAsGuest" href="editor.html">Continue as guest</a>
+          <a class="btn" href="design-gallery.html">Browse designs</a>
+        </div>
+        <p class="muted-line" id="guestAccessNotice" role="status" hidden>Guest editing is currently disabled. Sign in or create an account to use the Studio.</p>
+      </div>
+
+      <section class="auth-card panel" aria-label="Authentication">
+        <div class="auth-tabs" role="tablist" aria-label="Account actions">
+          <button class="active" type="button" role="tab" id="loginTab" aria-controls="loginPanel" aria-selected="true" tabindex="0" data-auth-view="login">Sign in</button>
+          <button type="button" role="tab" id="registerTab" aria-controls="registerPanel" aria-selected="false" tabindex="-1" data-auth-view="register">Create account</button>
+        </div>
+
+        <form class="auth-form" id="loginPanel" role="tabpanel" aria-labelledby="loginTab" tabindex="0" data-auth-form="login" data-auth-view-panel="login">
+          <div class="auth-form-heading">
+            <p class="eyebrow">Welcome back</p>
+            <h2>Sign in</h2>
+          </div>
+          <label>Email<input id="loginEmail" name="email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input id="loginPassword" name="password" type="password" maxlength="200" autocomplete="current-password" required></label>
+          <div class="auth-inline">
+            <button class="link-button" type="button" data-auth-view="forgot">Forgot password?</button>
+          </div>
+          <button class="btn primary full" type="submit">Sign in</button>
+        </form>
+
+        <form class="auth-form" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" tabindex="0" data-auth-form="register" data-auth-view-panel="register" hidden>
+          <div class="auth-form-heading">
+            <p class="eyebrow">New workspace</p>
+            <h2>Create account</h2>
+          </div>
+          <label>Name<input name="name" maxlength="100" placeholder="Your name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" aria-describedby="passwordGuidance" required></label>
+          <p class="field-hint" id="passwordGuidance">Use at least 12 characters. A unique passphrase is recommended.</p>
+          <button class="btn primary full" type="submit">Create account</button>
+        </form>
+
+        <div class="auth-reset-panel" data-auth-view-panel="forgot" hidden>
+          <div class="auth-form-heading">
+            <p class="eyebrow">Password reset</p>
+            <h2>Reset access</h2>
+          </div>
+          <div class="reset-stepper" aria-label="Password reset steps">
+            <span class="active" data-reset-dot="request">Email</span>
+            <span data-reset-dot="verify">Code</span>
+            <span data-reset-dot="reset">Password</span>
+          </div>
+
+          <form class="auth-form" data-auth-form="forgot" data-reset-step="request">
+            <label>Email<input id="forgotEmail" name="email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></label>
+            <button class="btn primary full" type="submit">Send reset code</button>
+          </form>
+
+          <form class="auth-form" data-auth-form="verify" data-reset-step="verify" hidden>
+            <input id="verifyResetEmail" name="email" type="hidden">
+            <p class="field-hint">Enter the eight-digit code sent to your email address. The code expires after 15 minutes.</p>
+            <label>8-digit code<input id="resetCode" name="code" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" autocomplete="one-time-code" required></label>
+            <button class="btn primary full" type="submit">Verify code</button>
+          </form>
+
+          <form class="auth-form" data-auth-form="reset" data-reset-step="reset" hidden>
+            <input id="resetToken" name="resetToken" type="hidden">
+            <input id="resetPasswordEmail" name="email" type="hidden" autocomplete="username">
+            <label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+            <p class="muted-line password-help">Use at least 12 characters. A unique passphrase is recommended.</p>
+            <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+            <button class="btn primary full" type="submit">Update password</button>
+          </form>
+
+          <button class="link-button auth-back" type="button" data-auth-view="login">Back to sign in</button>
+        </div>
+
+        <div class="auth-status" id="accountStatus" role="status" aria-live="polite">Sign in or create an account.</div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="ui-dialog session-draft-dialog" id="sessionDraftDialog" aria-labelledby="sessionDraftDialogTitle">
+    <section class="ui-dialog-card">
+      <button class="session-draft-dialog-close" id="closeSessionDraftDialog" type="button" aria-label="Close import prompt">×</button>
+      <span class="ui-dialog-icon" aria-hidden="true">CV</span>
+      <h2 id="sessionDraftDialogTitle">Import your session CV?</h2>
+      <p class="session-draft-name" id="sessionDraftDialogName">Your CV</p>
+      <p id="sessionDraftDialogCopy">This CV is saved only in this tab right now. Importing saves a private copy to your account, including your current content and design. The original admin design stays unchanged.</p>
+      <label class="session-admin-design-name" id="sessionAdminDesignNameField" hidden>Design name<input id="sessionAdminDesignName" maxlength="60"></label>
+      <p class="session-draft-import-status" id="sessionDraftImportStatus" role="status" aria-live="polite"></p>
+      <div class="ui-dialog-actions">
+        <button class="btn" id="deferSessionDraftImport" type="button">Not now</button>
+        <button class="btn primary" id="confirmSessionDraftImport" type="button">Import CV</button>
+        <button class="btn primary" id="replaceAdminDefault" type="button" hidden>Replace default design</button>
+        <button class="btn primary" id="saveAsNewAdminDesign" type="button" hidden>Save as new design</button>
+      </div>
+    </section>
+  </dialog>
+
+  <script src="js/services/data.js?v=3.7.14"></script>
+  <script src="js/services/cv_utils.js?v=3.7.14"></script>
+  <script src="js/services/account_utils.js?v=3.7.14"></script>
+  <script src="js/models/designs.generated.js?v=3.7.14"></script>
+  <script src="js/services/project_utils.js?v=3.7.14"></script>
+  <script src="js/controllers/account.js?v=3.7.14"></script>
+  <script src="js/navigation.js?v=3.7.14"></script>
+  <script src="js/views/stitch-enhancements.js?v=3.7.14" defer></script>
+</body>
+</html>

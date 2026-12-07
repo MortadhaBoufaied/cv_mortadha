@@ -1,0 +1,113 @@
+{
+  "release": "3.7.9",
+  "generatedAt": "2026-11-25T21:49:38.725Z",
+  "status": "PASS",
+  "productionCertification": "NOT_CERTIFIED",
+  "staticChecks": "PASS",
+  "integrationAndSecurityTests": {
+    "status": "PASS",
+    "testFiles": [
+      "tools/tests/designs.test.js",
+      "tools/tests/guest-session.test.js",
+      "tools/tests/integration.test.js",
+      "tools/tests/security.test.js"
+    ],
+    "total": 29,
+    "passed": 29,
+    "failed": 0
+  },
+  "sourceInventory": {
+    "javascriptSyntaxChecked": 103,
+    "activeServerFiles": [
+      "app/src/server/controllers/api.controller.js",
+      "app/src/server/models/database.js",
+      "app/src/server/services/design.service.js",
+      "app/src/server/services/mailer.service.js",
+      "app/src/server/services/personal-cv.service.js",
+      "app/src/server/services/resume.service.js",
+      "app/src/server/utils/mutation-queue.js",
+      "app/src/server/utils/rate-limiter.js",
+      "app/src/server/utils/sanitize.js",
+      "config/server.js"
+    ],
+    "publicHtmlPages": 8,
+    "publicStylesheets": 10,
+    "publicResources": 10
+  },
+  "browserVisualQA": {
+    "status": "PASS",
+    "mode": "real shipped HTML/CSS/JS with mocked same-origin API boundary",
+    "assertionsPassed": 60,
+    "assertionsTotal": 60,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "pages": [
+      "studioDesktop",
+      "privatePersonalCv",
+      "templatePageTwo",
+      "inspectorAlignment",
+      "mobileEdit",
+      "mobileSiteNav",
+      "mobileLayers",
+      "mobilePreview",
+      "mobileInspector",
+      "publicAdminDesign",
+      "gallery",
+      "review",
+      "admin",
+      "responsive"
+    ],
+    "limitation": "Chromium uses the shipped HTML/CSS/JavaScript while mocking the same-origin API boundary. It is not full browser E2E against a live authenticated server."
+  },
+  "dynamicStudioSmoke": {
+    "status": "PASS",
+    "verified": [
+      "private owner CV selected",
+      "template mode preserved",
+      "real rendered page/layer mapping",
+      "inspector containment",
+      "desktop and mobile A4 fit",
+      "mobile inspector drawer"
+    ]
+  },
+  "productExperienceQA": {
+    "status": "PASS",
+    "verified": [
+      "Visible design cards identify admin ownership",
+      "large preview",
+      "two-template comparison",
+      "23-point CV review checklist",
+      "job phrase comparison disclaimer",
+      "All built-in defaults linked to the admin role",
+      "Admin design creation and published design editing in Studio",
+      "User application of an admin-published design with CV content preserved",
+      "Admin management workspace"
+    ]
+  },
+  "responsiveQA": {
+    "status": "PASS",
+    "testedViewports": [
+      390,
+      768,
+      1440
+    ],
+    "limitation": "320px, 430px, landscape phones and device-specific virtual keyboards still require additional testing."
+  },
+  "pdfRegression": {
+    "status": "NOT_RUN",
+    "requiredFollowUp": "Print representative single-page and multi-page CVs from each layout family in Chrome and Edge; inspect page breaks, overflow, images and fonts."
+  },
+  "productionEmailQA": {
+    "status": "NOT_RUN",
+    "reason": "No production SMTP credentials or recipient mailbox were supplied."
+  },
+  "dependencyAudit": {
+    "status": "LOCKFILE_PRESENT_AUDIT_NOT_RUN",
+    "reason": "Lockfile is included but npm audit was not run."
+  },
+  "productionDatabaseQA": {
+    "status": "NOT_RUN",
+    "reason": "The active store remains single-process JSON persistence; no staging database or multi-instance environment is included."
+  },
+  "independentSecurityReview": "NOT_RUN: automated tests do not replace independent penetration testing or an operational security review."
+}

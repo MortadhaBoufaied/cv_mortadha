@@ -1,0 +1,22 @@
+node_modules/
+config/.env
+config/.env.*
+!config/.env.example
+.tmp/
+tmp/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+*.log
+
+# Personal CV starter data: do not publish this directory in a public repository.
+config/private/
+
+# Local-only data and backups (never publish)
+archive/
+logs/
+outputs/
+__pycache__/
+*.pyc

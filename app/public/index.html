@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVBuildr Pro — Modern CV Studio</title>
+  <meta name="description" content="Create a professional CV with guided editing, polished templates, and a print-ready A4 preview.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='40' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ECV%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=3.7.14">
+  <link rel="stylesheet" href="css/templates.css?v=3.7.16">
+  <link rel="stylesheet" href="css/stitch-enhancements.css?v=3.7.14">
+  <link rel="stylesheet" href="css/components.css?v=3.7.14">
+  <link rel="stylesheet" href="css/theme.css?v=3.7.14">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">CV</span><b>CVBuildr</b></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="editor.html">Studio</a>
+      <a href="design-gallery.html">Designs</a>
+      <a href="review.html">Review</a>
+      <a data-auth-only href="projects.html">Drafts</a>
+      <a data-admin-only href="admin.html">Admin</a>
+      <a id="accountNav" href="account.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell" id="mainContent">
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <p class="eyebrow">Free CV builder</p>
+        <h1>A CV that looks finished.</h1>
+        <p class="hero-description">Write your experience once, then try it in every design in one click. What you see on screen is exactly the A4 PDF you send.</p>
+        <div class="hero-actions">
+          <a class="btn primary btn-lg" id="homeOpenStudio" href="editor.html">Start your CV</a>
+          <a class="btn btn-lg" href="design-gallery.html">See the designs</a>
+        </div>
+        <ul class="hero-points" aria-label="Highlights">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Edit directly on the page</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>ATS-friendly layouts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>A4 PDF export</li>
+        </ul>
+      </div>
+      <div class="home-hero-visual" aria-hidden="true">
+        <div class="home-hero-sheet" id="homeHeroPreview"></div>
+        <div class="home-hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Print-ready</b> A4 PDF</span></div>
+      </div>
+    </section>
+
+    <section class="workflow-grid" aria-label="How it works">
+      <a class="workflow-card" href="editor.html">
+        <span class="workflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <span class="workflow-index">Step 1</span>
+        <h2>Write your CV</h2>
+        <p>Pick an example or start blank, then edit your experience, skills and education right on the page.</p>
+        <span class="workflow-link">Open Studio <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="workflow-card" href="design-gallery.html">
+        <span class="workflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+        <span class="workflow-index">Step 2</span>
+        <h2>Choose a design</h2>
+        <p>Compare layouts side by side and apply one in a click. Your text stays exactly as you wrote it.</p>
+        <span class="workflow-link">Browse designs <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="workflow-card" href="review.html">
+        <span class="workflow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span class="workflow-index">Step 3</span>
+        <h2>Review and export</h2>
+        <p>Check completeness and clarity, compare with a job description, then download your PDF.</p>
+        <span class="workflow-link">Review my CV <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <section class="section dashboard-section">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Your work</p>
+          <h2>Recent drafts</h2>
+          <p class="muted-line">Pick up where you left off.</p>
+        </div>
+        <div class="dashboard-actions">
+          <a class="btn" data-auth-only href="projects.html">All drafts</a>
+          <a class="btn" href="editor.html?new=1">New draft</a>
+        </div>
+      </div>
+      <div id="projectGrid" class="project-recents-grid"></div>
+    </section>
+
+    <section class="section dashboard-section">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Examples</p>
+          <h2>Start from a ready-made CV</h2>
+          <p id="libraryCount" class="muted-line">Loading resume examples...</p>
+        </div>
+        <a class="btn" href="design-gallery.html">See all designs <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="templateGrid" class="template-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/services/data.js?v=3.7.14"></script>
+  <script src="js/services/cv_utils.js?v=3.7.14"></script>
+  <script src="js/services/account_utils.js?v=3.7.14"></script>
+  <script src="js/models/designs.generated.js?v=3.7.14"></script>
+  <script src="js/services/project_utils.js?v=3.7.14"></script>
+  <script src="js/views/renderer.js?v=3.7.27"></script>
+  <script src="js/controllers/app.js?v=3.7.14"></script>
+  <script src="js/navigation.js?v=3.7.14"></script>
+  <script src="js/views/stitch-enhancements.js?v=3.7.14" defer></script>
+</body>
+</html>
