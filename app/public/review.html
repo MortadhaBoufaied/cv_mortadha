@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CV Review | CVBuildr</title>
+  <meta name="description" content="Review CV completeness, writing clarity, evidence and job-description skill phrase overlap.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=3.7.14">
+  <link rel="stylesheet" href="css/stitch-enhancements.css?v=3.7.14">
+  <link rel="stylesheet" href="css/review-dashboard.css?v=3.7.14">
+  <link rel="stylesheet" href="css/components.css?v=3.7.14">
+  <link rel="stylesheet" href="css/theme.css?v=3.7.14">
+</head>
+<body class="review-body">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">CV</span><b>CVBuildr</b></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="editor.html">Studio</a><a href="design-gallery.html">Designs</a>
+      <a href="review.html" aria-current="page">Review</a><a data-auth-only href="projects.html">Drafts</a>
+      <a data-admin-only href="admin.html">Admin</a><a id="accountNav" href="account.html">Sign in</a>
+    </nav>
+  </header>
+  <main class="review-shell" id="mainContent">
+    <section class="review-page-heading">
+      <div><p class="eyebrow">CV quality report</p><h1>Review your CV</h1><p class="muted-line">A practical checklist for completeness, writing clarity and evidence. It is not a certified ATS score or a prediction of hiring outcomes.</p></div>
+      <div class="review-heading-actions"><label class="review-cv-select-label">CV to review<select id="reviewCvSelect" aria-label="Choose a CV"></select></label><a class="btn primary" id="reviewEditLink" href="editor.html">Edit this CV</a></div>
+    </section>
+    <section class="review-overview" aria-label="CV checklist summary">
+      <article class="review-score-card">
+        <div class="review-score-ring" id="reviewScoreRing" style="--score:0%"><div><strong id="reviewScore">0%</strong><span>Checklist<br>completion</span></div></div>
+        <div class="review-score-copy"><p class="eyebrow">Overall progress</p><h2 id="reviewScoreTitle">Your CV review is ready</h2><p id="reviewScoreDescription">Complete the checks below to strengthen your document.</p><small>Points measure the checks completed in this tool only.</small></div>
+      </article>
+      <article class="review-count-card attention"><span class="review-count-icon">!</span><div><strong id="reviewAttentionCount">0</strong><span>Needs attention</span></div><small>Potential issues to fix</small></article>
+      <article class="review-count-card improve"><span class="review-count-icon">↗</span><div><strong id="reviewImproveCount">0</strong><span>Could improve</span></div><small>Recommendations</small></article>
+      <article class="review-count-card passed"><span class="review-count-icon">✓</span><div><strong id="reviewPassedCount">0</strong><span>Checks passed</span></div><small>Items already covered</small></article>
+    </section>
+    <section class="review-main-grid">
+      <div class="review-checks-panel">
+        <div class="review-section-heading"><div><p class="eyebrow">Detailed analysis</p><h2>Review sections</h2></div><button class="btn" type="button" id="reviewRefresh">Recheck CV</button></div>
+        <div class="review-tabs" role="tablist" aria-label="Review categories">
+          <button type="button" class="active" role="tab" aria-selected="true" data-review-tab="foundation">Foundation</button>
+          <button type="button" role="tab" aria-selected="false" data-review-tab="language">Language</button>
+          <button type="button" role="tab" aria-selected="false" data-review-tab="redflags">Red flags</button>
+          <button type="button" role="tab" aria-selected="false" data-review-tab="impact">Impact</button>
+        </div>
+        <div id="reviewChecks" class="review-check-list" aria-live="polite"></div>
+      </div>
+      <aside class="review-opportunities-panel">
+        <div class="review-section-heading"><div><p class="eyebrow">Next steps</p><h2>Improvement opportunities</h2></div></div>
+        <div id="reviewOpportunities"></div>
+        <div class="review-truth-note"><strong>About this report</strong><p>Checks use the text and sections in your CV. They do not verify your claims, predict employer decisions, parse every ATS format, or replace professional proofreading.</p></div>
+      </aside>
+    </section>
+    <section class="job-match-panel" aria-labelledby="jobMatchTitle">
+      <div class="job-match-heading"><div><p class="eyebrow">Optional comparison</p><h2 id="jobMatchTitle">Compare with a job description</h2><p class="muted-line">Find exact skill phrases from your CV that also appear in a job description.</p></div><span class="job-match-tag">Phrase overlap only</span></div>
+      <label for="jobDescriptionInput">Paste the job description<textarea id="jobDescriptionInput" rows="6" placeholder="Paste the responsibilities and requirements from the role…"></textarea></label>
+      <div class="job-match-actions"><button type="button" class="btn primary" id="runJobMatch">Compare skill phrases</button><span id="jobMatchStatus" role="status" aria-live="polite"></span></div>
+      <div id="jobMatchResults" class="job-match-results"><p class="muted-line">No comparison run yet.</p></div>
+      <p class="review-truth-note compact">This comparison uses exact normalized phrase matching. It is not semantic AI matching, an ATS score, or a guarantee that the CV meets the role requirements.</p>
+    </section>
+  </main>
+  <script src="js/services/data.js?v=3.7.14"></script>
+  <script src="js/services/cv_utils.js?v=3.7.14"></script>
+  <script src="js/services/account_utils.js?v=3.7.14"></script>
+  <script src="js/services/project_utils.js?v=3.7.14"></script>
+  <script src="js/controllers/analyzer.js?v=3.7.14"></script>
+  <script src="js/services/job_matcher.js?v=3.7.14"></script>
+  <script src="js/controllers/review.js?v=3.7.14"></script>
+  <script src="js/navigation.js?v=3.7.14"></script>
+  <script src="js/views/stitch-enhancements.js?v=3.7.14" defer></script>
+</body>
+</html>

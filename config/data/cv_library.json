@@ -1,0 +1,1267 @@
+{
+  "version": 845,
+  "defaultCvId": "sample-fullstack",
+  "cvs": [
+    {
+      "id": "sample-fullstack",
+      "template": "legacy-sidebar",
+      "title": "Youssef Hamdi - Développeur Full Stack",
+      "tags": [
+        "full-stack",
+        "java",
+        "spring boot",
+        "react",
+        "postgresql"
+      ],
+      "basics": {
+        "name": "YOUSSEF HAMDI",
+        "headline": "Développeur Full Stack Java / React",
+        "address": "Tunis, Tunisie",
+        "phone": "+216 20 000 148",
+        "email": "youssef.hamdi@example.com",
+        "github": "https://github.com/example-youssef-hamdi",
+        "linkedin": "https://linkedin.com/in/example-youssef-hamdi",
+        "portfolio": "",
+        "image": "",
+        "imageAlt": ""
+      },
+      "profile": "Développeur full stack avec 3 ans d’expérience sur des applications web métier en Java Spring Boot et React. J’aime partir d’un besoin flou, le découper en fonctionnalités livrables et les mettre en production avec des tests automatisés et une CI propre. Je cherche une équipe produit où la qualité du code et l’expérience utilisateur comptent autant que les délais.",
+      "skills": [
+        {
+          "category": "Backend",
+          "items": [
+            "Java 17",
+            "Spring Boot",
+            "Spring Security",
+            "API REST",
+            "JPA / Hibernate",
+            "Node.js"
+          ]
+        },
+        {
+          "category": "Frontend",
+          "items": [
+            "React",
+            "TypeScript",
+            "Redux Toolkit",
+            "Tailwind CSS",
+            "Accessibilité web"
+          ]
+        },
+        {
+          "category": "Données & qualité",
+          "items": [
+            "PostgreSQL",
+            "MySQL",
+            "Redis",
+            "JUnit 5",
+            "Testcontainers",
+            "Cypress"
+          ]
+        },
+        {
+          "category": "Livraison",
+          "items": [
+            "Docker",
+            "GitLab CI/CD",
+            "SonarQube",
+            "Linux",
+            "Scrum"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Développeur Full Stack",
+          "company": "Atlas Logistique Digitale",
+          "location": "Tunis",
+          "start": "03/2023",
+          "end": "Aujourd’hui",
+          "summary": "Plateforme de suivi des expéditions utilisée par 40 agences et 600 utilisateurs quotidiens.",
+          "bullets": [
+            "Conçu le module de planification des tournées (Spring Boot + React), qui a réduit de 25 % le temps de préparation des livraisons.",
+            "Migré l’authentification vers Spring Security et OAuth2 avec gestion fine des rôles pour 5 profils métier.",
+            "Porté la couverture de tests de 38 % à 81 % avec JUnit, Testcontainers et Cypress, et divisé par deux les régressions en production.",
+            "Mis en place les pipelines GitLab CI/CD avec analyse SonarQube : livraison en préproduction en moins de 12 minutes."
+          ]
+        },
+        {
+          "role": "Développeur Java",
+          "company": "Numeria Services",
+          "location": "Ariana",
+          "start": "07/2021",
+          "end": "02/2023",
+          "summary": "Applications de gestion pour des clients du secteur de l’assurance.",
+          "bullets": [
+            "Développé 30+ endpoints REST documentés avec OpenAPI pour le traitement des sinistres.",
+            "Optimisé les requêtes SQL critiques (index, pagination) : temps de réponse moyen passé de 1,8 s à 350 ms.",
+            "Participé aux revues de code et à l’accueil de 3 développeurs juniors."
+          ]
+        },
+        {
+          "role": "Stagiaire PFE – Développeur web",
+          "company": "Numeria Services",
+          "location": "Ariana",
+          "start": "02/2021",
+          "end": "06/2021",
+          "summary": "",
+          "bullets": [
+            "Réalisé un portail de demande de devis en React et Spring Boot, adopté ensuite par l’équipe commerciale."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Gestionnaire de budget partagé",
+          "year": "2024",
+          "description": "Application web pour gérer les dépenses d’une colocation : partage des factures, rappels et export PDF.",
+          "stack": [
+            "React",
+            "Spring Boot",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "link": "https://github.com/example-youssef-hamdi/budget-partage"
+        },
+        {
+          "title": "Starter Spring Boot sécurisé",
+          "year": "2023",
+          "description": "Modèle de projet open source avec JWT, rôles, tests d’intégration et pipeline CI prêt à l’emploi.",
+          "stack": [
+            "Java",
+            "Spring Security",
+            "Testcontainers",
+            "GitLab CI"
+          ],
+          "link": "https://github.com/example-youssef-hamdi/spring-secure-starter"
+        }
+      ],
+      "education": [
+        {
+          "institution": "ENIT – École Nationale d’Ingénieurs de Tunis",
+          "degree": "Diplôme d’ingénieur",
+          "field": "Génie informatique",
+          "location": "Tunis",
+          "date": "2018 – 2021"
+        },
+        {
+          "institution": "IPEIT – Institut Préparatoire aux Études d’Ingénieurs de Tunis",
+          "degree": "Cycle préparatoire",
+          "field": "Mathématiques – Physique",
+          "location": "Tunis",
+          "date": "2016 – 2018"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Oracle Certified Professional – Java SE 17 Developer",
+          "year": "2023"
+        },
+        {
+          "title": "AWS Cloud Practitioner",
+          "year": "2024"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabe",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "C1"
+        },
+        {
+          "name": "Anglais",
+          "level": "B2"
+        }
+      ],
+      "interests": [
+        "Course à pied",
+        "Photographie",
+        "Contributions open source"
+      ],
+      "volunteering": [
+        "Mentor bénévole pour les ateliers « Coding for girls » à Tunis (2023 – 2024)."
+      ],
+      "links": [
+        "https://github.com/example-youssef-hamdi/budget-partage",
+        "https://github.com/example-youssef-hamdi/spring-secure-starter"
+      ],
+      "source": "fictional-sample",
+      "layoutMode": "template"
+    },
+    {
+      "id": "backend-spring",
+      "title": "Backend Java Spring Developer",
+      "template": "sapphire",
+      "tags": [
+        "backend",
+        "java",
+        "spring boot",
+        "microservices"
+      ],
+      "basics": {
+        "name": "AMINE KHALDI",
+        "headline": "Backend Developer | Java • Spring Boot • Microservices",
+        "address": "Tunis, Tunisie",
+        "phone": "+1 202 555 0102",
+        "email": "amine.khaldi@example.com",
+        "github": "https://github.com/example-backend",
+        "linkedin": "https://linkedin.com/in/example-backend",
+        "portfolio": ""
+      },
+      "profile": "Backend developer focused on reliable APIs, clean service boundaries, SQL performance, and automated delivery. Experienced with Spring Boot, REST, authentication, Docker, CI/CD, and production support.",
+      "skills": [
+        {
+          "category": "Backend",
+          "items": [
+            "Java",
+            "Spring Boot",
+            "REST APIs",
+            "Spring Security",
+            "JPA/Hibernate"
+          ]
+        },
+        {
+          "category": "Data",
+          "items": [
+            "PostgreSQL",
+            "MySQL",
+            "Redis",
+            "SQL tuning"
+          ]
+        },
+        {
+          "category": "Delivery",
+          "items": [
+            "Docker",
+            "GitLab CI/CD",
+            "Linux",
+            "Monitoring"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Junior Backend Developer",
+          "company": "Fintech Lab",
+          "location": "Tunis",
+          "start": "03/2024",
+          "end": "Présent",
+          "summary": "Payment and account APIs for a financial platform.",
+          "bullets": [
+            "Built REST services with Spring Boot and PostgreSQL.",
+            "Improved API response time by adding indexes and query pagination.",
+            "Added Docker-based local environments for repeatable testing."
+          ]
+        },
+        {
+          "role": "Backend API Contributor",
+          "company": "Open Source Practice Lab",
+          "location": "Remote",
+          "start": "09/2023",
+          "end": "01/2024",
+          "summary": "Maintained Java API features in a collaborative practice environment.",
+          "bullets": [
+            "Added pagination, validation, and error handling patterns across REST endpoints.",
+            "Wrote integration tests for repository and controller layers to protect critical flows.",
+            "Documented API contracts so frontend developers could consume services faster."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Invoice API",
+          "year": "2025",
+          "description": "Multi-tenant invoicing backend with JWT authentication.",
+          "stack": [
+            "Java",
+            "Spring Boot",
+            "PostgreSQL"
+          ],
+          "link": "https://github.com/example/invoice-api"
+        },
+        {
+          "title": "Booking Service API",
+          "year": "2025",
+          "description": "Spring Boot booking API with authentication, availability rules, and automated tests.",
+          "stack": [
+            "Java",
+            "Spring Boot",
+            "PostgreSQL",
+            "JUnit",
+            "Docker"
+          ],
+          "link": ""
+        }
+      ],
+      "education": [
+        {
+          "institution": "ESPRIT",
+          "degree": "Engineering Degree",
+          "field": "Software Engineering",
+          "location": "Ariana",
+          "date": "2020 - 2025"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Oracle Java Foundations",
+          "year": "2024"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabic",
+          "level": "Native"
+        },
+        {
+          "name": "French",
+          "level": "B2"
+        },
+        {
+          "name": "English",
+          "level": "B2"
+        }
+      ],
+      "layoutMode": "template",
+      "interests": [],
+      "volunteering": [],
+      "links": []
+    },
+    {
+      "id": "frontend-react",
+      "template": "aurora",
+      "title": "Sara Mansour - Développeuse Frontend React",
+      "tags": [
+        "frontend",
+        "react",
+        "typescript",
+        "design system",
+        "accessibilité"
+      ],
+      "basics": {
+        "name": "SARA MANSOUR",
+        "headline": "Développeuse Frontend React / TypeScript",
+        "address": "Sousse, Tunisie",
+        "phone": "+216 20 000 103",
+        "email": "sara.mansour@example.com",
+        "github": "https://github.com/example-sara-mansour",
+        "linkedin": "https://linkedin.com/in/example-sara-mansour",
+        "portfolio": "https://example.com/sara-mansour",
+        "image": "",
+        "imageAlt": ""
+      },
+      "profile": "Développeuse frontend passionnée par les interfaces claires et accessibles. Depuis 3 ans, je construis des applications React en TypeScript et des design systems partagés entre équipes produit. Je fais le lien entre designers et développeurs pour livrer des écrans rapides, testés et agréables à utiliser.",
+      "skills": [
+        {
+          "category": "Frontend",
+          "items": [
+            "React",
+            "TypeScript",
+            "Next.js",
+            "Redux Toolkit",
+            "React Query",
+            "CSS / Sass"
+          ]
+        },
+        {
+          "category": "Design system",
+          "items": [
+            "Storybook",
+            "Figma",
+            "Tokens de design",
+            "Accessibilité WCAG 2.1"
+          ]
+        },
+        {
+          "category": "Qualité",
+          "items": [
+            "Jest",
+            "Testing Library",
+            "Playwright",
+            "Lighthouse",
+            "ESLint"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Développeuse Frontend",
+          "company": "Cloudnest SaaS",
+          "location": "Sousse",
+          "start": "01/2023",
+          "end": "Aujourd’hui",
+          "summary": "Logiciel RH en ligne utilisé par 1 500 entreprises en Afrique du Nord.",
+          "bullets": [
+            "Créé le design system interne (45 composants Storybook) adopté par 4 équipes produit.",
+            "Refondu le tableau de bord RH en Next.js : temps de chargement réduit de 4,2 s à 1,6 s.",
+            "Mis en conformité WCAG 2.1 AA les parcours principaux (navigation clavier, contrastes, lecteurs d’écran).",
+            "Ajouté des tests Playwright sur 20 parcours critiques, intégrés à la CI."
+          ]
+        },
+        {
+          "role": "Intégratrice web",
+          "company": "Studio Pixel Sahel",
+          "location": "Sousse",
+          "start": "06/2021",
+          "end": "12/2022",
+          "summary": "Agence web pour des clients du tourisme et du commerce.",
+          "bullets": [
+            "Intégré 25 sites responsive à partir de maquettes Figma, avec un score Lighthouse moyen de 95.",
+            "Développé un configurateur de séjour en React qui a augmenté de 18 % les demandes de devis.",
+            "Formé l’équipe aux bonnes pratiques d’accessibilité et de performance."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Kit d’interface accessible",
+          "year": "2024",
+          "description": "Bibliothèque de composants React accessibles avec documentation Storybook et tests automatisés.",
+          "stack": [
+            "React",
+            "TypeScript",
+            "Storybook",
+            "Testing Library"
+          ],
+          "link": "https://github.com/example-sara-mansour/a11y-kit"
+        },
+        {
+          "title": "Tableau de bord météo",
+          "year": "2023",
+          "description": "Application Next.js avec cartes interactives, mode hors ligne et graphiques animés.",
+          "stack": [
+            "Next.js",
+            "Leaflet",
+            "Chart.js",
+            "PWA"
+          ],
+          "link": "https://github.com/example-sara-mansour/meteo-dashboard"
+        }
+      ],
+      "education": [
+        {
+          "institution": "ISITCom – Institut Supérieur d’Informatique et des Technologies de Communication",
+          "degree": "Master professionnel",
+          "field": "Ingénierie des systèmes web",
+          "location": "Hammam Sousse",
+          "date": "2019 – 2021"
+        },
+        {
+          "institution": "ISITCom",
+          "degree": "Licence",
+          "field": "Informatique et multimédia",
+          "location": "Hammam Sousse",
+          "date": "2016 – 2019"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Meta Front-End Developer Professional Certificate",
+          "year": "2023"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabe",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "C1"
+        },
+        {
+          "name": "Anglais",
+          "level": "C1"
+        }
+      ],
+      "interests": [
+        "Illustration numérique",
+        "Randonnée",
+        "Bénévolat associatif"
+      ],
+      "links": [
+        "https://github.com/example-sara-mansour/a11y-kit",
+        "https://github.com/example-sara-mansour/meteo-dashboard"
+      ],
+      "volunteering": [],
+      "generatedDesignId": "pro-022-ocean-portfolio-strip",
+      "layoutMode": "template"
+    },
+    {
+      "id": "mobile-flutter",
+      "template": "aurora",
+      "title": "Yassine Trabelsi - Développeur Mobile Flutter",
+      "tags": [
+        "mobile",
+        "flutter",
+        "firebase",
+        "dart",
+        "api"
+      ],
+      "basics": {
+        "name": "YASSINE TRABELSI",
+        "headline": "Développeur Mobile Flutter",
+        "address": "Sfax, Tunisie",
+        "phone": "+216 20 000 104",
+        "email": "yassine.trabelsi@example.com",
+        "github": "https://github.com/example-yassine-trabelsi",
+        "linkedin": "https://linkedin.com/in/example-yassine-trabelsi",
+        "portfolio": "",
+        "image": "",
+        "imageAlt": ""
+      },
+      "profile": "Développeur mobile Flutter avec 2 ans d’expérience sur des applications Android et iOS publiées sur les stores. Je m’occupe de toute la chaîne : architecture de l’app, intégration d’API, notifications, paiement et publication. J’attache beaucoup d’importance à la fluidité et à la stabilité des applications.",
+      "skills": [
+        {
+          "category": "Mobile",
+          "items": [
+            "Flutter",
+            "Dart",
+            "Bloc / Cubit",
+            "Riverpod",
+            "Android",
+            "iOS"
+          ]
+        },
+        {
+          "category": "Backend & services",
+          "items": [
+            "Firebase",
+            "API REST",
+            "Node.js",
+            "Supabase",
+            "Stripe"
+          ]
+        },
+        {
+          "category": "Outils",
+          "items": [
+            "Git",
+            "Codemagic",
+            "Firebase Crashlytics",
+            "Figma",
+            "Postman"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Développeur Flutter",
+          "company": "Mobiway",
+          "location": "Sfax",
+          "start": "03/2024",
+          "end": "Aujourd’hui",
+          "summary": "Application de covoiturage urbain : 25 000 téléchargements, note de 4,6 sur les stores.",
+          "bullets": [
+            "Développé le suivi des trajets en temps réel (Google Maps, WebSocket) et le paiement intégré.",
+            "Réduit le taux de crash de 2,1 % à 0,3 % grâce à Crashlytics et à une meilleure gestion des états.",
+            "Automatisé les builds et la publication Android / iOS avec Codemagic (une release par semaine)."
+          ]
+        },
+        {
+          "role": "Stagiaire PFE – Développeur mobile",
+          "company": "Mobiway",
+          "location": "Sfax",
+          "start": "02/2023",
+          "end": "06/2023",
+          "summary": "",
+          "bullets": [
+            "Conçu le parcours d’inscription et de vérification d’identité, qui a réduit de 30 % les abandons à l’inscription.",
+            "Intégré les notifications push ciblées avec Firebase Cloud Messaging."
+          ]
+        },
+        {
+          "role": "Développeur mobile freelance",
+          "company": "Clients indépendants",
+          "location": "À distance",
+          "start": "07/2022",
+          "end": "01/2023",
+          "summary": "",
+          "bullets": [
+            "Livré 3 applications (restauration, salle de sport, événementiel) de la maquette à la publication."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Appli de suivi d’entraînement",
+          "year": "2024",
+          "description": "Application Flutter hors ligne avec synchronisation Firebase, statistiques et rappels.",
+          "stack": [
+            "Flutter",
+            "Riverpod",
+            "Firebase",
+            "Hive"
+          ],
+          "link": "https://github.com/example-yassine-trabelsi/fit-tracker"
+        },
+        {
+          "title": "Marketplace d’artisanat",
+          "year": "2023",
+          "description": "Application de vente de produits artisanaux tunisiens avec panier, paiement et suivi de commande.",
+          "stack": [
+            "Flutter",
+            "Bloc",
+            "Node.js",
+            "Stripe"
+          ],
+          "link": ""
+        }
+      ],
+      "education": [
+        {
+          "institution": "ISIMS – Institut Supérieur d’Informatique et de Multimédia de Sfax",
+          "degree": "Licence",
+          "field": "Informatique et multimédia",
+          "location": "Sfax",
+          "date": "2020 – 2023"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Google – Associate Android Developer",
+          "year": "2024"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabe",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "B2"
+        },
+        {
+          "name": "Anglais",
+          "level": "B2"
+        }
+      ],
+      "interests": [
+        "Jeux vidéo indépendants",
+        "Natation",
+        "Voyages"
+      ],
+      "links": [
+        "https://github.com/example-yassine-trabelsi/fit-tracker"
+      ],
+      "volunteering": [],
+      "generatedDesignId": "pro-004-cobalt-tech-band",
+      "layoutMode": "template"
+    },
+    {
+      "id": "data-analyst",
+      "template": "aurora",
+      "title": "Nour Ben Ali - Data Analyst",
+      "tags": [
+        "data",
+        "power bi",
+        "sql",
+        "python"
+      ],
+      "basics": {
+        "name": "NOUR BEN ALI",
+        "headline": "Data Analyst – Power BI & SQL",
+        "address": "Ariana, Tunisie",
+        "phone": "+216 20 000 105",
+        "email": "nour.benali@example.com",
+        "github": "https://github.com/example-nour-benali",
+        "linkedin": "https://linkedin.com/in/example-nour-benali",
+        "portfolio": "",
+        "image": "",
+        "imageAlt": ""
+      },
+      "profile": "Data analyst qui transforme des données brutes en tableaux de bord clairs et en recommandations concrètes. J’interviens de l’extraction SQL jusqu’à la restitution aux équipes métier, avec Power BI, DAX et Python. Mon objectif : que chaque indicateur aide à prendre une décision.",
+      "skills": [
+        {
+          "category": "Analyse & BI",
+          "items": [
+            "Power BI",
+            "DAX",
+            "Power Query",
+            "Excel avancé",
+            "Tableau"
+          ]
+        },
+        {
+          "category": "Données",
+          "items": [
+            "SQL",
+            "PostgreSQL",
+            "Python",
+            "Pandas",
+            "ETL",
+            "Modélisation en étoile"
+          ]
+        },
+        {
+          "category": "Métier",
+          "items": [
+            "Définition de KPI",
+            "Storytelling de données",
+            "Analyse des ventes",
+            "Animation d’ateliers"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Data Analyst",
+          "company": "Carthage Retail Group",
+          "location": "Ariana",
+          "start": "06/2024",
+          "end": "Aujourd’hui",
+          "summary": "Enseigne de 35 magasins : suivi des ventes, des stocks et de la fidélité client.",
+          "bullets": [
+            "Construit le tableau de bord ventes et marge utilisé chaque matin par 35 responsables de magasin.",
+            "Automatisé le reporting hebdomadaire (Power Query + SQL) : 6 heures de travail manuel gagnées par semaine.",
+            "Identifié 120 références en rupture récurrente, ce qui a réduit les ruptures de stock de 15 %.",
+            "Défini avec la direction commerciale un référentiel unique de 18 KPI."
+          ]
+        },
+        {
+          "role": "Stagiaire Data Analyst",
+          "company": "Carthage Retail Group",
+          "location": "Ariana",
+          "start": "01/2024",
+          "end": "05/2024",
+          "summary": "",
+          "bullets": [
+            "Analysé 2 ans de tickets de caisse pour segmenter la clientèle (RFM) et cibler les campagnes de fidélité.",
+            "Nettoyé et rapproché des données Excel, CSV et SQL issues de 4 systèmes différents."
+          ]
+        },
+        {
+          "role": "Assistante reporting",
+          "company": "Banque du Golfe (stage d’été)",
+          "location": "Tunis",
+          "start": "07/2023",
+          "end": "08/2023",
+          "summary": "",
+          "bullets": [
+            "Préparé les tableaux de suivi mensuel des crédits et documenté les règles de calcul."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Prévision des ventes",
+          "year": "2024",
+          "description": "Modèle de prévision des ventes par magasin (Prophet) avec restitution dans Power BI.",
+          "stack": [
+            "Python",
+            "Prophet",
+            "SQL",
+            "Power BI"
+          ],
+          "link": "https://github.com/example-nour-benali/prevision-ventes"
+        },
+        {
+          "title": "Analyse de l’attrition client",
+          "year": "2023",
+          "description": "Notebook d’analyse identifiant les signaux de départ des clients et les actions de rétention prioritaires.",
+          "stack": [
+            "Python",
+            "Pandas",
+            "Scikit-learn"
+          ],
+          "link": "https://github.com/example-nour-benali/attrition"
+        }
+      ],
+      "education": [
+        {
+          "institution": "FST – Faculté des Sciences de Tunis",
+          "degree": "Master professionnel",
+          "field": "Business Intelligence",
+          "location": "Tunis",
+          "date": "2022 – 2024"
+        },
+        {
+          "institution": "ISG Tunis – Institut Supérieur de Gestion",
+          "degree": "Licence",
+          "field": "Informatique de gestion",
+          "location": "Tunis",
+          "date": "2019 – 2022"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Microsoft Certified : Power BI Data Analyst Associate (PL-300)",
+          "year": "2024"
+        },
+        {
+          "title": "Google Data Analytics Certificate",
+          "year": "2023"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabe",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "C1"
+        },
+        {
+          "name": "Anglais",
+          "level": "B2"
+        }
+      ],
+      "interests": [
+        "Lecture",
+        "Yoga",
+        "Data visualisation"
+      ],
+      "links": [
+        "https://github.com/example-nour-benali/prevision-ventes",
+        "https://github.com/example-nour-benali/attrition"
+      ],
+      "volunteering": [],
+      "generatedDesignId": "pro-009-navy-right-rail",
+      "layoutMode": "template"
+    },
+    {
+      "id": "devops-cloud",
+      "template": "aurora",
+      "title": "Maher Gharbi - Ingénieur DevOps",
+      "tags": [
+        "devops",
+        "docker",
+        "kubernetes",
+        "ci/cd",
+        "aws"
+      ],
+      "basics": {
+        "name": "MAHER GHARBI",
+        "headline": "Ingénieur DevOps & Cloud",
+        "address": "Tunis, Tunisie",
+        "phone": "+216 20 000 106",
+        "email": "maher.gharbi@example.com",
+        "github": "https://github.com/example-maher-gharbi",
+        "linkedin": "https://linkedin.com/in/example-maher-gharbi",
+        "portfolio": "",
+        "image": "",
+        "imageAlt": ""
+      },
+      "profile": "Ingénieur DevOps qui aide les équipes à livrer plus souvent et plus sereinement. J’automatise l’infrastructure avec Terraform, j’industrialise les pipelines CI/CD et j’exploite des clusters Kubernetes sur AWS. Je privilégie la sécurité, l’observabilité et une documentation que tout le monde peut suivre.",
+      "skills": [
+        {
+          "category": "Conteneurs & orchestration",
+          "items": [
+            "Docker",
+            "Kubernetes",
+            "Helm",
+            "Argo CD"
+          ]
+        },
+        {
+          "category": "Cloud & infrastructure",
+          "items": [
+            "AWS",
+            "Terraform",
+            "Ansible",
+            "Linux",
+            "Nginx"
+          ]
+        },
+        {
+          "category": "CI/CD & observabilité",
+          "items": [
+            "GitLab CI",
+            "GitHub Actions",
+            "Prometheus",
+            "Grafana",
+            "Loki",
+            "Trivy"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Ingénieur DevOps",
+          "company": "Nuvola Cloud Services",
+          "location": "Tunis",
+          "start": "02/2023",
+          "end": "Aujourd’hui",
+          "summary": "Infogérance cloud pour 20 clients SaaS.",
+          "bullets": [
+            "Migré 14 applications vers Kubernetes (EKS) avec Helm et Argo CD, sans interruption pour les utilisateurs.",
+            "Décrit toute l’infrastructure AWS en Terraform : un nouvel environnement est créé en 20 minutes au lieu de 2 jours.",
+            "Réduit la facture cloud de 28 % (dimensionnement, instances spot, arrêt automatique des environnements de test).",
+            "Mis en place la supervision Prometheus / Grafana / Loki et les astreintes, avec un délai de résolution divisé par 3."
+          ]
+        },
+        {
+          "role": "Administrateur systèmes junior",
+          "company": "Hannibal Hosting",
+          "location": "Tunis",
+          "start": "09/2021",
+          "end": "01/2023",
+          "summary": "Hébergeur web et mail pour PME.",
+          "bullets": [
+            "Administré 150 serveurs Linux et automatisé les mises à jour avec Ansible.",
+            "Créé les premiers pipelines GitLab CI de l’entreprise pour les sites clients.",
+            "Rédigé les procédures d’exploitation et de reprise après incident."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Plateforme GitOps de démonstration",
+          "year": "2024",
+          "description": "Cluster Kubernetes complet provisionné par Terraform, déployé par Argo CD, avec supervision et scan de sécurité.",
+          "stack": [
+            "Terraform",
+            "Kubernetes",
+            "Argo CD",
+            "Trivy"
+          ],
+          "link": "https://github.com/example-maher-gharbi/gitops-lab"
+        },
+        {
+          "title": "Modules Terraform AWS",
+          "year": "2023",
+          "description": "Modules réutilisables (VPC, EKS, RDS) documentés et testés avec Terratest.",
+          "stack": [
+            "Terraform",
+            "AWS",
+            "Terratest"
+          ],
+          "link": "https://github.com/example-maher-gharbi/terraform-aws-modules"
+        }
+      ],
+      "education": [
+        {
+          "institution": "ENSI – École Nationale des Sciences de l’Informatique",
+          "degree": "Diplôme d’ingénieur",
+          "field": "Informatique – Réseaux et systèmes",
+          "location": "La Manouba",
+          "date": "2018 – 2021"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Certified Kubernetes Administrator (CKA)",
+          "year": "2024"
+        },
+        {
+          "title": "AWS Certified Solutions Architect – Associate",
+          "year": "2023"
+        },
+        {
+          "title": "HashiCorp Certified : Terraform Associate",
+          "year": "2023"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabe",
+          "level": "Langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "C1"
+        },
+        {
+          "name": "Anglais",
+          "level": "C1"
+        }
+      ],
+      "interests": [
+        "Homelab",
+        "Cyclisme",
+        "Conférences tech"
+      ],
+      "links": [
+        "https://github.com/example-maher-gharbi/gitops-lab",
+        "https://github.com/example-maher-gharbi/terraform-aws-modules"
+      ],
+      "volunteering": [],
+      "generatedDesignId": "pro-025-blueprint-engineer",
+      "layoutMode": "template"
+    },
+    {
+      "id": "qa-automation",
+      "title": "QA Automation Engineer",
+      "template": "minimal",
+      "tags": [
+        "qa",
+        "testing",
+        "automation",
+        "playwright"
+      ],
+      "basics": {
+        "name": "INES ZOUARI",
+        "headline": "QA Automation Engineer | Playwright • API Testing • CI",
+        "address": "Monastir, Tunisie",
+        "phone": "+1 202 555 0107",
+        "email": "ines.zouari@example.com",
+        "github": "https://github.com/example-qa",
+        "linkedin": "https://linkedin.com/in/example-qa",
+        "portfolio": ""
+      },
+      "profile": "QA automation engineer with practical experience designing test plans, automating regression suites, validating APIs, and integrating quality checks into CI pipelines.",
+      "skills": [
+        {
+          "category": "Testing",
+          "items": [
+            "Playwright",
+            "Selenium",
+            "API Testing",
+            "Postman",
+            "Regression"
+          ]
+        },
+        {
+          "category": "Programming",
+          "items": [
+            "JavaScript",
+            "Python",
+            "SQL",
+            "Git"
+          ]
+        },
+        {
+          "category": "Quality",
+          "items": [
+            "Bug Reports",
+            "Test Plans",
+            "CI",
+            "Accessibility Checks"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "QA Automation Intern",
+          "company": "QualitySoft",
+          "location": "Remote",
+          "start": "03/2024",
+          "end": "08/2024",
+          "summary": "Automated regression testing for a SaaS dashboard.",
+          "bullets": [
+            "Created Playwright tests for login, filters, tables, and export workflows.",
+            "Built API validation collections and tracked defects with clear reproduction steps.",
+            "Added smoke tests to CI to catch regressions before release."
+          ]
+        },
+        {
+          "role": "Manual and Automation QA Contributor",
+          "company": "Test Practice Lab",
+          "location": "Remote",
+          "start": "08/2023",
+          "end": "01/2024",
+          "summary": "Created manual test cases, automated high-value flows, and documented defects for web applications.",
+          "bullets": [
+            "Designed regression scenarios from acceptance criteria and risk areas.",
+            "Automated login, search, checkout, and form validation tests with Playwright.",
+            "Reported defects with reproducible steps, expected results, severity, and screenshots."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Web Regression Suite",
+          "year": "2024",
+          "description": "Automated regression tests for a multi-page dashboard.",
+          "stack": [
+            "Playwright",
+            "JavaScript",
+            "CI"
+          ],
+          "link": "https://github.com/example/regression-suite"
+        },
+        {
+          "title": "API Test Coverage Pack",
+          "year": "2025",
+          "description": "Automated API validation suite covering authentication, CRUD flows, negative cases, and CI reporting.",
+          "stack": [
+            "Postman",
+            "Newman",
+            "JavaScript",
+            "GitHub Actions",
+            "Jira"
+          ],
+          "link": ""
+        }
+      ],
+      "education": [
+        {
+          "institution": "ISET Rades",
+          "degree": "Licence",
+          "field": "Software Testing",
+          "location": "Rades",
+          "date": "2021 - 2024"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "ISTQB Foundation Preparation",
+          "year": "2024"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabic",
+          "level": "Native"
+        },
+        {
+          "name": "French",
+          "level": "B2"
+        },
+        {
+          "name": "English",
+          "level": "B2"
+        }
+      ],
+      "layoutMode": "template",
+      "interests": [],
+      "volunteering": [],
+      "links": []
+    },
+    {
+      "id": "junior-student",
+      "title": "Junior Software Student",
+      "template": "classic",
+      "tags": [
+        "student",
+        "software",
+        "internship",
+        "projects"
+      ],
+      "basics": {
+        "name": "RANIA MEDDEB",
+        "headline": "Software Engineering Student | Web • Mobile • Databases",
+        "address": "Gabès, Tunisie",
+        "phone": "+1 202 555 0108",
+        "email": "rania.meddeb@example.com",
+        "github": "https://github.com/example-student",
+        "linkedin": "",
+        "portfolio": ""
+      },
+      "profile": "Software engineering student looking for an internship in web or mobile development. Strong academic projects in databases, JavaScript, Java, and responsive interfaces.",
+      "skills": [
+        {
+          "category": "Programming",
+          "items": [
+            "Java",
+            "JavaScript",
+            "PHP",
+            "SQL",
+            "Python"
+          ]
+        },
+        {
+          "category": "Web",
+          "items": [
+            "HTML",
+            "CSS",
+            "React basics",
+            "REST APIs"
+          ]
+        },
+        {
+          "category": "Tools",
+          "items": [
+            "Git",
+            "Figma",
+            "MySQL",
+            "UML"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "role": "Academic Project Lead",
+          "company": "University Project",
+          "location": "Gabès",
+          "start": "10/2024",
+          "end": "01/2025",
+          "summary": "Student services web app built by a 4-person team.",
+          "bullets": [
+            "Organized tasks, database design, and weekly demos.",
+            "Implemented account, publication, and search features.",
+            "Prepared final documentation and presentation."
+          ]
+        },
+        {
+          "role": "Academic Team Project Contributor",
+          "company": "University Coursework",
+          "location": "Gabes",
+          "start": "02/2024",
+          "end": "05/2024",
+          "summary": "Worked in a small team to plan, build, test, and present a web application for coursework.",
+          "bullets": [
+            "Implemented account, publication, and search features using JavaScript and SQL.",
+            "Prepared diagrams, weekly demos, and final documentation for academic review.",
+            "Tested responsive pages and fixed usability issues before presentation."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": "Student Services Portal",
+          "year": "2025",
+          "description": "Academic portal for announcements, events, and profile management.",
+          "stack": [
+            "PHP",
+            "MySQL",
+            "JavaScript"
+          ],
+          "link": "https://github.com/example/student-portal"
+        },
+        {
+          "title": "Library Reservation App",
+          "year": "2024",
+          "description": "Academic web app for book search, reservation requests, admin validation, and student history.",
+          "stack": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "PHP",
+            "MySQL"
+          ],
+          "link": ""
+        }
+      ],
+      "education": [
+        {
+          "institution": "ISET Gabès",
+          "degree": "Licence",
+          "field": "Développement des Systèmes d'Information",
+          "location": "Gabès",
+          "date": "2022 - Présent"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Git and GitHub Basics",
+          "year": "2024"
+        }
+      ],
+      "languages": [
+        {
+          "name": "Arabic",
+          "level": "Native"
+        },
+        {
+          "name": "French",
+          "level": "B1"
+        },
+        {
+          "name": "English",
+          "level": "B1"
+        }
+      ],
+      "layoutMode": "template",
+      "interests": [],
+      "volunteering": [],
+      "links": []
+    }
+  ],
+  "updatedAt": "2026-11-26T00:58:32.814Z"
+}

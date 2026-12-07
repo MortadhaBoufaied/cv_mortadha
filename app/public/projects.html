@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVBuildr Drafts</title>
+  <meta name="description" content="Open, manage, and remove saved CVBuildr resume drafts.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='40' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ECV%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=3.7.14">
+  <link rel="stylesheet" href="css/templates.css?v=3.7.16">
+  <link rel="stylesheet" href="css/stitch-enhancements.css?v=3.7.14">
+  <link rel="stylesheet" href="css/components.css?v=3.7.14">
+  <link rel="stylesheet" href="css/theme.css?v=3.7.14">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">CV</span><b>CVBuildr</b></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="editor.html">Studio</a>
+      <a href="design-gallery.html">Designs</a>
+      <a href="review.html">Review</a>
+      <a data-auth-only href="projects.html">Drafts</a>
+      <a data-admin-only href="admin.html">Admin</a>
+      <a id="accountNav" href="account.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="dash" id="mainContent">
+    <header class="dash-head">
+      <h1 id="dashGreeting">Your resumes</h1>
+      <p>What would you like to work on today?</p>
+    </header>
+
+    <div class="dash-grid">
+      <div class="dash-main">
+        <section class="dash-stats" aria-label="Summary">
+          <a class="dash-stat is-primary" href="#dashDocs">
+            <span class="dash-stat-label">Resumes</span>
+            <strong id="statResumes">0</strong>
+            <span class="dash-stat-icon" data-icon="doc" aria-hidden="true"></span>
+          </a>
+          <a class="dash-stat" href="design-gallery.html">
+            <span class="dash-stat-label">Designs tried</span>
+            <strong id="statDesigns">0</strong>
+            <span class="dash-stat-icon" data-icon="palette" aria-hidden="true"></span>
+          </a>
+          <a class="dash-stat" href="review.html">
+            <span class="dash-stat-label">Average completeness</span>
+            <strong id="statComplete">0%</strong>
+            <span class="dash-stat-icon" data-icon="check" aria-hidden="true"></span>
+          </a>
+        </section>
+
+        <section class="dash-panel" id="dashDocs" aria-labelledby="dashDocsTitle">
+          <div class="dash-panel-head">
+            <div>
+              <h2 id="dashDocsTitle">My resumes</h2>
+              <p>Your saved drafts, each with its own design.</p>
+            </div>
+            <div class="dash-panel-actions">
+              <a class="btn" href="review.html"><span class="btn-icon" data-icon="chart" aria-hidden="true"></span>Check ATS</a>
+              <a class="btn" href="design-gallery.html"><span class="btn-icon" data-icon="palette" aria-hidden="true"></span>Designs</a>
+              <a class="btn primary" href="editor.html?new=1"><span class="btn-icon" data-icon="plus" aria-hidden="true"></span>New resume</a>
+            </div>
+          </div>
+
+          <div class="dash-tools" id="dashTools">
+            <label class="dash-search"><span class="sr-only">Search resumes</span>
+              <input id="dashSearch" type="search" placeholder="Search…" autocomplete="off">
+            </label>
+            <div class="dash-filters">
+              <div class="dash-filter">
+                <span id="filterInLabel">Search in</span>
+                <div class="dash-seg" role="group" aria-labelledby="filterInLabel">
+                  <button type="button" data-dash-in="title" aria-pressed="true">Title</button>
+                  <button type="button" data-dash-in="role" aria-pressed="false">Target role</button>
+                </div>
+              </div>
+              <div class="dash-filter">
+                <span id="filterSortLabel">Sort by</span>
+                <div class="dash-seg" role="group" aria-labelledby="filterSortLabel">
+                  <button type="button" data-dash-sort="updated" aria-pressed="true">Last edited</button>
+                  <button type="button" data-dash-sort="created" aria-pressed="false">Created</button>
+                  <button type="button" data-dash-sort="title" aria-pressed="false">Title</button>
+                </div>
+              </div>
+              <div class="dash-filter">
+                <span id="filterOrderLabel">Order</span>
+                <div class="dash-seg" role="group" aria-labelledby="filterOrderLabel">
+                  <button type="button" data-dash-order="asc" aria-pressed="false">Ascending</button>
+                  <button type="button" data-dash-order="desc" aria-pressed="true">Descending</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-list-head">
+            <h3><span class="btn-icon" data-icon="doc" aria-hidden="true"></span>Resumes <span class="dash-count" id="dashCount">0</span></h3>
+            <a class="btn small" id="projectsOpenStudio" href="editor.html">Open last draft</a>
+          </div>
+          <div id="projectsGrid" class="dash-cards" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="dash-aside" aria-label="Progress">
+        <section class="dash-card">
+          <h2>Your progress</h2>
+          <div class="dash-progress">
+            <div class="dash-progress-top"><span>Latest resume complete</span><strong id="progressLatest">0%</strong></div>
+            <div class="dash-bar"><span id="progressLatestBar" style="width:0%"></span></div>
+            <p id="progressLatestHint">Fill in the missing sections to reach 100%.</p>
+          </div>
+        </section>
+        <section class="dash-card">
+          <h2>Steps</h2>
+          <dl class="dash-steps" id="dashSteps"></dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/services/data.js?v=3.7.14"></script>
+  <script src="js/services/cv_utils.js?v=3.7.14"></script>
+  <script src="js/services/account_utils.js?v=3.7.14"></script>
+  <script src="js/models/designs.generated.js?v=3.7.14"></script>
+  <script src="js/services/project_utils.js?v=3.7.14"></script>
+  <script src="js/views/renderer.js?v=3.7.27"></script>
+  <script src="js/controllers/analyzer.js?v=3.7.14"></script>
+  <script src="js/controllers/projects.js?v=3.7.14"></script>
+  <script src="js/navigation.js?v=3.7.14"></script>
+  <script src="js/views/stitch-enhancements.js?v=3.7.14" defer></script>
+</body>
+</html>

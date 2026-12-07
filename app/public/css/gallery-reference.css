@@ -1,0 +1,55 @@
+/* CVBuildr template catalogue — distinct card previews, quick inspection and explicit comparison. */
+.gallery-shell { width:min(1540px,100%); margin:0 auto; padding:28px clamp(16px,3vw,42px) 90px; }
+.gallery-header { align-items:flex-end; gap:20px; margin-bottom:18px; }
+.gallery-header h1 { margin:0 0 7px; font-size:clamp(28px,4vw,38px); letter-spacing:-.04em; }
+.gallery-header .muted-line { margin:0; max-width:650px; }
+.gallery-controls { position:sticky; top:64px; z-index:20; grid-template-columns:minmax(220px,1.7fr) repeat(4,minmax(115px,.7fr)); align-items:end; border-radius:14px; box-shadow:0 9px 25px rgba(20,43,76,.08); }
+.gallery-controls label { gap:5px; font-size:10px; letter-spacing:.07em; }
+.gallery-controls input,.gallery-controls select { min-height:40px; border-radius:9px !important; font-size:12px; }
+.gallery-results { padding-bottom:90px; }
+.gallery-results .section-heading-row { margin:0 0 12px; }
+.gallery-shell .generated-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; align-items:stretch; }
+.gallery-shell .favorite-design-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gallery-shell .generated-card { display:flex; flex-direction:column; min-width:0; border:1px solid #e0e7f1; border-radius:15px; background:#fff; overflow:hidden; box-shadow:0 5px 20px rgba(25,45,73,.045); transition:transform .18s,border-color .18s,box-shadow .18s; }
+.gallery-shell .generated-card:hover { transform:translateY(-3px); border-color:#b9cff0; box-shadow:0 13px 30px rgba(25,45,73,.09); }
+.gallery-shell .design-mini-preview { height:270px; border-bottom:1px solid #e8edf4; background:linear-gradient(180deg,#f4f7fb,#e9eef5); }
+.gallery-shell .design-mini-scaler { transform:scale(.34); transform-origin:top center; left:50%; margin-left:-105mm; }
+.gallery-shell .generated-card-body { align-content:start; gap:7px; flex:1; min-height:135px; padding:13px; }
+.gallery-shell .generated-card-body h3 { color:#1c2b40; font-size:14px; line-height:1.3; }
+.gallery-shell .generated-card-body p { color:#7a8799; font-size:10px; line-height:1.45; text-transform:capitalize; }
+.design-card-actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:auto; }
+.design-card-actions .btn { min-height:32px; padding:6px 8px; border-radius:8px; font-size:10px; }
+.design-card-actions .btn.primary { grid-column:1/-1; }
+.design-card-actions [data-gallery-compare].selected { border-color:#8bb6ff; background:#F1F3F6; color:#0B1426; }
+.gallery-compare-tray { position:fixed; left:50%; bottom:18px; z-index:80; display:flex; align-items:center; gap:12px; width:min(680px,calc(100% - 28px)); padding:12px 14px; border:1px solid #d7e3f3; border-radius:15px; background:rgba(255,255,255,.97); box-shadow:0 18px 50px rgba(15,23,42,.18); transform:translateX(-50%); backdrop-filter:blur(14px); }
+.gallery-compare-tray[hidden] { display:none !important; }
+.gallery-compare-tray>div { display:grid; gap:3px; flex:1; min-width:0; }
+.gallery-compare-tray strong { color:#243247; font-size:12px; }
+.gallery-compare-tray span { color:#7c8899; font-size:10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gallery-compare-tray .btn { min-height:34px; padding:7px 10px; font-size:11px; }
+.gallery-dialog { width:min(980px,calc(100% - 24px)); max-width:none; max-height:min(90vh,900px); padding:0; border:1px solid #dce5f0; border-radius:18px; background:#fff; color:#172033; box-shadow:0 30px 100px rgba(13,28,50,.28); }
+.gallery-dialog::backdrop { background:rgba(14,27,45,.48); backdrop-filter:blur(4px); }
+.gallery-dialog-head { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; padding:19px 22px; border-bottom:1px solid #e9eef5; }
+.gallery-dialog-head .eyebrow { margin:0 0 3px; color:#15213A; font-size:10px; }
+.gallery-dialog-head h2 { margin:0 0 3px; font-size:20px; }
+.gallery-dialog-head .muted-line { margin:0; font-size:11px; }
+.gallery-dialog-close { width:36px; height:36px; border:1px solid #e1e8f1; border-radius:10px; background:#fff; color:#42526a; font-size:22px; cursor:pointer; }
+.gallery-dialog-preview { max-height:calc(90vh - 160px); overflow:auto; padding:22px; background:#eff3f8; }
+.gallery-dialog-preview .design-mini-preview { width:210mm; height:297mm; margin:0 auto; overflow:hidden; border:0; background:transparent; }
+.gallery-dialog-preview .design-mini-scaler { transform:scale(.76); transform-origin:top left; }
+.gallery-dialog-actions { display:flex; justify-content:flex-end; gap:8px; padding:13px 20px; border-top:1px solid #e9eef5; }
+.gallery-compare-dialog { width:min(1280px,calc(100% - 24px)); }
+.gallery-compare-content { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; padding:18px; max-height:70vh; overflow:auto; background:#f3f6fa; }
+.gallery-compare-item { min-width:0; padding:12px; border:1px solid #e1e8f1; border-radius:13px; background:#fff; }
+.gallery-compare-item-preview { height:430px; overflow:hidden; border-radius:9px; background:#eef2f7; }
+.gallery-compare-item-preview .design-mini-preview { height:100%; border:0; }
+.gallery-compare-item-preview .design-mini-scaler { transform:scale(.48); transform-origin:top left; }
+.gallery-compare-item h3 { margin:11px 0 3px; font-size:14px; }
+.gallery-compare-item p { color:#7d899a; font-size:11px; }
+.gallery-compare-item .btn { width:100%; }
+@media (max-width:1180px) { .gallery-shell .generated-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .gallery-controls { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:850px) { .gallery-shell .generated-grid,.gallery-shell .favorite-design-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .gallery-controls { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); } .gallery-controls label:first-child { grid-column:1/-1; } }
+@media (max-width:540px) { .gallery-shell { padding:20px 12px 80px; } .gallery-shell .generated-grid,.gallery-shell .favorite-design-grid { grid-template-columns:1fr; } .gallery-shell .design-mini-preview { height:305px; } .gallery-compare-tray { flex-wrap:wrap; } .gallery-compare-tray>div { flex:1 0 100%; } .gallery-compare-content { grid-template-columns:1fr; } .gallery-dialog-preview { padding:8px; } .gallery-dialog-preview .design-mini-preview { transform:scale(.44); transform-origin:top left; margin:0; } .gallery-dialog-preview { height:calc(90vh - 160px); } .gallery-dialog-preview .design-mini-scaler { transform:scale(.75); } }
+
+/* Gallery actions are kept in each card and the compare tray, not a floating global launcher. */
+body:has(.gallery-shell) .stitch-command-button { display:none !important; }
