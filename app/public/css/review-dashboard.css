@@ -1,0 +1,80 @@
+/* CVBuildr Review — score-report composition inspired by modern resume audit dashboards. */
+.review-body { background:#f5f7fb; }
+.review-shell { width:min(1440px,100%); margin:0 auto; padding:32px clamp(16px,3vw,42px) 64px; }
+.review-page-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:22px; margin-bottom:24px; }
+.review-page-heading h1 { margin:0 0 8px; color:#172033; font-size:clamp(28px,4vw,38px); letter-spacing:-.04em; }
+.review-page-heading .muted-line { max-width:690px; margin:0; }
+.review-heading-actions { display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap; }
+.review-cv-select-label { min-width:210px; display:grid; gap:6px; color:#54647b; font-size:12px; font-weight:800; }
+.review-cv-select-label select { min-height:42px; padding:8px 34px 8px 12px; border:1px solid #dce4ef; border-radius:11px; background:#fff; }
+.review-overview { display:grid; grid-template-columns:minmax(340px,1.6fr) repeat(3,minmax(155px,.8fr)); gap:13px; margin-bottom:18px; }
+.review-score-card,.review-count-card,.review-checks-panel,.review-opportunities-panel,.job-match-panel { border:1px solid #e2e8f1; border-radius:18px; background:#fff; box-shadow:0 8px 28px rgba(24,44,76,.045); }
+.review-score-card { display:flex; align-items:center; gap:20px; min-height:174px; padding:20px; }
+.review-score-ring { flex:0 0 118px; width:118px; height:118px; display:grid; place-items:center; border-radius:50%; background:conic-gradient(#15213A var(--score),#e9eef6 0); position:relative; }
+.review-score-ring::before { content:""; position:absolute; inset:9px; border-radius:50%; background:#fff; }
+.review-score-ring>div { position:relative; display:grid; justify-items:center; gap:2px; text-align:center; }
+.review-score-ring strong { color:#0B1426; font-size:27px; line-height:1; }
+.review-score-ring span { color:#7b8798; font-size:10px; line-height:1.2; }
+.review-score-copy .eyebrow { margin:0 0 5px; color:#15213A; font-size:10px; }
+.review-score-copy h2 { margin:0 0 6px; color:#1c2b40; font-size:18px; }
+.review-score-copy p { margin:0 0 8px; color:#5f6d80; font-size:12px; line-height:1.5; }
+.review-score-copy small { color:#8a95a5; font-size:10px; }
+.review-count-card { position:relative; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:9px; min-height:174px; padding:18px; }
+.review-count-card>div { display:flex; flex-direction:column; gap:2px; }
+.review-count-card strong { color:#1d2939; font-size:31px; line-height:1; }
+.review-count-card span:not(.review-count-icon) { color:#344054; font-size:12px; font-weight:800; }
+.review-count-card small { color:#8a95a5; font-size:10px; }
+.review-count-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; font-weight:900; }
+.review-count-card.attention .review-count-icon { background:#fff0ee; color:#d44736; }
+.review-count-card.improve .review-count-icon { background:#fff7e8; color:#bb7600; }
+.review-count-card.passed .review-count-icon { background:#eaf8f0; color:#16834a; }
+.review-main-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(290px,.8fr); gap:16px; align-items:start; }
+.review-checks-panel,.review-opportunities-panel { padding:20px; }
+.review-section-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+.review-section-heading .eyebrow { margin:0 0 4px; font-size:10px; }
+.review-section-heading h2 { margin:0; color:#1d2939; font-size:18px; }
+.review-tabs { display:flex; align-items:center; gap:5px; overflow-x:auto; padding:4px; margin-bottom:13px; border-radius:12px; background:#f2f5fa; }
+.review-tabs button { flex:0 0 auto; min-height:35px; padding:7px 13px; border:0; border-radius:9px; background:transparent; color:#69778b; font-size:12px; font-weight:800; cursor:pointer; }
+.review-tabs button.active { background:#fff; color:#0B1426; box-shadow:0 2px 7px rgba(24,44,76,.08); }
+.review-check-list { display:grid; gap:8px; }
+.review-check-row { display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center; gap:11px; padding:12px 11px; border:1px solid #edf1f6; border-radius:12px; background:#fff; }
+.review-check-status { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; font-weight:900; }
+.review-check-row.pass .review-check-status { background:#eaf8f0; color:#16834a; }
+.review-check-row.warning .review-check-status { background:#fff7e8; color:#aa6a00; }
+.review-check-row.danger .review-check-status { background:#fff0ee; color:#d44736; }
+.review-check-copy { min-width:0; display:grid; gap:3px; }
+.review-check-copy strong { color:#27364b; font-size:12px; }
+.review-check-copy small { color:#8290a3; font-size:10px; line-height:1.4; }
+.review-check-action { min-height:32px; padding:6px 10px; border:1px solid #dce6f3; border-radius:9px; background:#fff; color:#285fae; font-size:11px; font-weight:800; text-decoration:none; }
+.review-empty { padding:26px 12px; color:#8591a2; text-align:center; font-size:13px; }
+.review-opportunities-panel { display:grid; gap:10px; }
+.review-opportunity { display:grid; grid-template-columns:30px minmax(0,1fr); gap:10px; padding:12px; border:1px solid #edf1f6; border-radius:12px; background:#fcfdff; }
+.review-opportunity-index { display:grid; place-items:center; width:28px; height:28px; border-radius:9px; background:#eff5ff; color:#15213A; font-size:12px; font-weight:900; }
+.review-opportunity strong { color:#29384d; font-size:12px; }
+.review-opportunity p { margin:4px 0 0; color:#758297; font-size:11px; line-height:1.45; }
+.review-truth-note { padding:13px; border:1px solid #dfeafa; border-radius:12px; background:#f6faff; }
+.review-truth-note strong { color:#315c91; font-size:11px; }
+.review-truth-note p { margin:5px 0 0; color:#64758b; font-size:10px; line-height:1.5; }
+.review-truth-note.compact { margin:12px 0 0; }
+.job-match-panel { margin-top:16px; padding:22px; }
+.job-match-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; margin-bottom:14px; }
+.job-match-heading .eyebrow { margin:0 0 4px; font-size:10px; }
+.job-match-heading h2 { margin:0 0 4px; color:#1d2939; font-size:19px; }
+.job-match-heading .muted-line { margin:0; font-size:12px; }
+.job-match-tag { flex:0 0 auto; padding:7px 10px; border:1px solid #d7e6fb; border-radius:999px; background:#f2f7ff; color:#2b62aa; font-size:10px; font-weight:850; }
+.job-match-panel>label { display:grid; gap:7px; color:#53647b; font-size:12px; font-weight:800; }
+.job-match-panel textarea { width:100%; resize:vertical; border:1px solid #dce4ef; border-radius:12px; padding:12px; color:#27364b; }
+.job-match-actions { display:flex; align-items:center; gap:12px; margin-top:10px; }
+#jobMatchStatus { color:#64758b; font-size:11px; }
+.job-match-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.job-match-result-card { padding:14px; border:1px solid #e8edf4; border-radius:12px; }
+.job-match-result-card h3 { margin:0 0 9px; font-size:12px; }
+.job-match-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.job-match-chip { padding:5px 8px; border-radius:999px; background:#eaf8f0; color:#187849; font-size:10px; }
+.job-match-chip.missing { background:#fff6e7; color:#956200; }
+@media (max-width:1050px) { .review-overview { grid-template-columns:repeat(3,minmax(0,1fr)); } .review-score-card { grid-column:1/-1; } }
+@media (max-width:760px) { .review-shell { padding:22px 14px 42px; } .review-page-heading { display:grid; align-items:start; } .review-heading-actions { display:grid; grid-template-columns:1fr auto; } .review-overview { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .review-score-card { min-height:0; padding:15px; } .review-score-ring { flex-basis:88px; width:88px; height:88px; } .review-score-ring strong { font-size:22px; } .review-count-card { min-height:118px; padding:12px; gap:7px; } .review-count-card strong { font-size:25px; } .review-count-card span:not(.review-count-icon) { font-size:10px; } .review-count-card small { font-size:9px; } .review-main-grid { grid-template-columns:1fr; } .review-checks-panel,.review-opportunities-panel { padding:14px; } .review-check-row { grid-template-columns:30px minmax(0,1fr); } .review-check-action { grid-column:2; justify-self:start; } .job-match-results { grid-template-columns:1fr; } }
+@media (max-width:390px) { .review-overview { grid-template-columns:1fr 1fr; } .review-score-card { grid-column:1/-1; } .review-count-card:last-child { grid-column:1/-1; } .review-score-copy h2 { font-size:16px; } .job-match-heading { display:grid; } }
+
+/* Keep global quick-action launcher clear of report content; Ctrl/⌘+K remains available. */
+.review-body .stitch-command-button { display:none !important; }

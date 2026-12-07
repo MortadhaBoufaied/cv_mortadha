@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVBuildr Admin</title>
+  <meta name="description" content="CVBuildr admin panel for users and projects.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='40' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ECV%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=3.7.14">
+  <link rel="stylesheet" href="css/templates.css?v=3.7.16">
+  <link rel="stylesheet" href="css/stitch-enhancements.css?v=3.7.14">
+  <link rel="stylesheet" href="css/admin-reference.css?v=3.7.14">
+  <link rel="stylesheet" href="css/components.css?v=3.7.14">
+  <link rel="stylesheet" href="css/theme.css?v=3.7.14">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">CV</span><b>CVBuildr</b></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="editor.html">Studio</a>
+      <a href="design-gallery.html">Designs</a>
+      <a href="review.html">Review</a>
+      <a data-auth-only href="projects.html">Drafts</a>
+      <a data-admin-only href="admin.html">Admin</a>
+      <a id="accountNav" href="account.html">Sign in</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-shell admin-shell" id="mainContent">
+    <aside class="admin-sidebar" aria-label="Admin sections">
+      <div class="admin-sidebar-brand"><span>CV</span><strong>Workspace Admin</strong></div>
+      <button class="admin-mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="adminSectionNavigation">
+        <span>Admin sections</span><span class="admin-mobile-nav-caret" aria-hidden="true">⌄</span>
+      </button>
+      <nav id="adminSectionNavigation" aria-label="Admin navigation">
+        <a href="#adminOverview"><span class="admin-side-icon">▦</span>Overview</a>
+        <a href="#adminSettingsSection"><span class="admin-side-icon">⚙</span>Settings</a>
+        <a href="#adminDesignStudioSection"><span class="admin-side-icon">✦</span>Default designs</a>
+        <a href="#adminLibrarySection"><span class="admin-side-icon">▤</span>CV examples</a>
+        <a href="#adminDesignsSection"><span class="admin-side-icon">◈</span>Starter catalogue</a>
+        <a href="#adminUsersSection"><span class="admin-side-icon">♙</span>Users</a>
+        <a href="#adminProjectsSection"><span class="admin-side-icon">▣</span>Projects</a>
+      </nav>
+    </aside>
+    <section class="dashboard-hero compact-hero" id="adminOverview">
+      <div>
+        <p class="eyebrow">Admin</p>
+        <h1>Admin panel</h1>
+        <p class="muted-line">Manage public CV examples, designs, users and settings.</p>
+      </div>
+      <a class="btn" href="account.html">Account</a>
+    </section>
+
+    <section class="workflow-grid admin-kpis" id="adminSummary"></section>
+
+    <section class="section dashboard-section" id="adminSettingsSection">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Settings</p>
+          <h2>Editor defaults</h2>
+        </div>
+      </div>
+      <form class="panel admin-settings-panel" id="adminSettings"></form>
+    </section>
+
+    <section class="section dashboard-section" id="adminDesignStudioSection">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Design studio</p>
+          <h2>Default designs for everyone</h2>
+          <p class="muted-line">The built-in catalogue belongs to the admin account. Create and publish designs in Studio; published designs appear in every user’s design list.</p>
+        </div>
+        <div class="admin-design-heading-actions">
+          <div class="admin-design-counts"><span class="admin-design-count pill" id="adminBuiltInDesignCount">Loading catalogue…</span><span class="admin-design-count pill" id="adminPublishedDesignCount">Loading published designs…</span></div>
+          <a class="btn primary" id="adminCreateDefaultDesign" href="editor.html?new=1&amp;createDefaultDesign=1">Create design in Studio</a>
+        </div>
+      </div>
+      <section class="panel admin-published-designs" aria-label="Published admin CV designs">
+        <div class="admin-published-list-section">
+          <div class="admin-published-list-heading">
+            <div><h3>Published designs</h3><p class="muted-line">Available to all users in Studio → Designs. Use “Edit in Studio” to change a default.</p></div>
+            <label>Search published designs<input id="adminPublishedDesignSearch" type="search" placeholder="Search design names"></label>
+          </div>
+          <div class="admin-published-design-list" id="adminPublishedDesignList"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="section dashboard-section" id="adminLibrarySection">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Defaults</p>
+          <h2>Bundled CV examples</h2>
+        </div>
+      </div>
+      <section class="panel admin-library-panel" aria-label="CV examples library">
+        <div class="admin-library-toolbar">
+          <label>Search CV examples
+            <input id="adminCvSearch" type="search" placeholder="Search by CV title, candidate, or role">
+          </label>
+          <div class="admin-library-toolbar-actions">
+            <button class="btn primary" type="button" id="adminAddCvExample">Add CV example</button>
+            <button class="btn" type="button" id="adminReloadLibrary">Reload</button>
+          </div>
+        </div>
+        <div class="admin-library-workspace">
+          <section class="admin-library-list-panel" aria-label="CV examples">
+            <div class="admin-library-list-heading"><strong>Examples</strong><span class="muted-line" id="adminCvCount"></span></div>
+            <div class="admin-library-list" id="adminCvList"></div>
+          </section>
+          <section class="admin-cv-editor-panel" aria-label="Selected CV example editor">
+            <form id="adminCvQuickForm" class="admin-cv-quick-form"></form>
+            <div class="editor-actions-row admin-cv-actions">
+              <button class="btn primary" type="submit" form="adminCvQuickForm">Save selected example</button>
+              <button class="btn danger" type="button" id="adminDeleteCvExample">Delete example</button>
+              <span class="status-line" id="adminCvQuickStatus" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+        </div>
+        <details class="admin-advanced-json">
+          <summary>Advanced: edit the complete CV library JSON</summary>
+          <form id="adminCvLibrary">
+            <label>CV library JSON
+              <textarea id="adminCvLibraryJson" rows="18" spellcheck="false" placeholder="Loading CV library…"></textarea>
+            </label>
+            <div class="editor-actions-row">
+              <button class="btn" type="submit">Save complete library</button>
+              <span class="status-line" id="adminCvLibraryStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </details>
+      </section>
+    </section>
+
+    <section class="section dashboard-section" id="adminDesignsSection">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Starter catalogue</p>
+          <h2>Built-in design visibility</h2>
+        </div>
+      </div>
+      <section class="panel admin-design-panel" aria-label="Built-in design visibility">
+        <div class="admin-design-toolbar">
+          <label>Search designs
+            <input id="adminDesignSearch" type="search" placeholder="Search by name, layout, style, or id">
+          </label>
+          <span class="status-line" id="adminDesignStatus" role="status" aria-live="polite"></span>
+        </div>
+        <div class="admin-design-list" id="adminGeneratedDesignList"></div>
+      </section>
+    </section>
+
+    <section class="section dashboard-section" id="adminUsersSection">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Users</p>
+          <h2>Registered accounts</h2>
+        </div>
+      </div>
+      <div class="admin-table-toolbar"><label>Search users<input id="adminUserSearch" type="search" placeholder="Name or email"></label><span id="adminUserCount" class="muted-line">All registered accounts</span></div>
+      <div class="panel table-panel"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead><tbody id="adminUsers"></tbody></table></div>
+    </section>
+
+    <section class="section dashboard-section" id="adminProjectsSection">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h2>Saved account projects</h2>
+        </div>
+      </div>
+      <div class="admin-table-toolbar"><label>Search projects<input id="adminProjectSearch" type="search" placeholder="Project, CV or design"></label><span id="adminProjectCount" class="muted-line">Saved account projects</span></div>
+      <div class="panel table-panel"><table><thead><tr><th>Project</th><th>CV</th><th>Design</th><th>Updated</th><th>Action</th></tr></thead><tbody id="adminProjects"></tbody></table></div>
+    </section>
+  </main>
+
+  <script src="js/services/data.js?v=3.7.14"></script>
+  <script src="js/services/cv_utils.js?v=3.7.14"></script>
+  <script src="js/services/account_utils.js?v=3.7.14"></script>
+  <script src="js/models/designs.generated.js?v=3.7.14"></script>
+  <script src="js/views/renderer.js?v=3.7.27"></script>
+  <script src="js/controllers/admin.js?v=3.7.14"></script>
+  <script src="js/navigation.js?v=3.7.14"></script>
+  <script src="js/views/stitch-enhancements.js?v=3.7.14" defer></script>
+</body>
+</html>
