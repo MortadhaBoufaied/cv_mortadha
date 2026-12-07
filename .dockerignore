@@ -1,0 +1,14 @@
+.git
+node_modules
+tmp
+.tmp
+docs
+tools
+archive
+logs
+outputs
+config/.env
+config/.env.*
+!config/.env.example
+*.log
+*.bat
