@@ -1,0 +1,490 @@
+/* ==========================================================
+   CVBuildr Pro - Stitch-inspired UX refresh
+   Added by Copilot regeneration: softer IA, modern cards,
+   smoother studio controls, better focus states, and mobile UX.
+   ========================================================== */
+:root {
+  --stitch-bg: #f6f8ff;
+  --stitch-surface: rgba(255,255,255,.88);
+  --stitch-glass: rgba(255,255,255,.72);
+  --stitch-ink: #101828;
+  --stitch-muted: #667085;
+  --stitch-blue: #15213A;
+  --stitch-cyan: #3B4F7A;
+  --stitch-violet: #15213A;
+  --stitch-green: #10b981;
+  --stitch-warn: #f59e0b;
+  --stitch-line: rgba(31,41,55,.12);
+  --stitch-radius: 22px;
+  --stitch-shadow: 0 20px 60px rgba(21,33,58, .14);
+  --stitch-shadow-strong: 0 28px 90px rgba(16, 24, 40, .18);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% -10%, rgba(21,33,58, .18), transparent 34rem),
+    radial-gradient(circle at 90% 0%, rgba(59,79,122, .18), transparent 30rem),
+    linear-gradient(180deg, #fbfcff 0%, var(--stitch-bg) 100%) !important;
+  color: var(--stitch-ink);
+  text-rendering: optimizeLegibility;
+}
+
+.skip-link:focus,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(21,33,58, .34) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(21,33,58, .10) !important;
+}
+
+.site-header,
+.topbar,
+.navbar,
+header .nav,
+header[role="banner"] {
+  backdrop-filter: blur(18px) saturate(1.2);
+  background: rgba(255,255,255,.82) !important;
+  border-bottom: 1px solid var(--stitch-line) !important;
+}
+
+.brand,
+.logo,
+.site-logo {
+  letter-spacing: -.04em;
+}
+
+.btn,
+button,
+.button,
+.action,
+.primary,
+.secondary,
+input[type="submit"] {
+  border-radius: 999px !important;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+.btn:hover,
+button:hover,
+.button:hover,
+.action:hover {
+  transform: translateY(-1px);
+}
+.btn.primary,
+.primary,
+button.primary,
+input[type="submit"] {
+  background: linear-gradient(135deg, var(--stitch-blue), var(--stitch-violet)) !important;
+  box-shadow: 0 14px 34px rgba(21,33,58,.26) !important;
+  border-color: transparent !important;
+}
+
+.hero,
+.home-hero,
+.studio-hero,
+.gallery-hero,
+.page-hero,
+.account-hero,
+.admin-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(24px, 4vw, 42px) !important;
+  background:
+    linear-gradient(135deg, rgba(21,33,58,.96), rgba(21,33,58,.90) 52%, rgba(59,79,122,.82)) !important;
+  color: white !important;
+  box-shadow: var(--stitch-shadow-strong) !important;
+}
+.hero::after,
+.home-hero::after,
+.studio-hero::after,
+.gallery-hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -48% 42%;
+  height: 28rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255,255,255,.34), transparent 64%);
+  pointer-events: none;
+}
+
+.card,
+.workflow-card,
+.template-card,
+.project-card,
+.design-card,
+.panel,
+.editor-panel,
+.inspector,
+.auth-card,
+.stats-card,
+.tile {
+  border: 1px solid var(--stitch-line) !important;
+  border-radius: var(--stitch-radius) !important;
+  background: var(--stitch-surface) !important;
+  box-shadow: var(--stitch-shadow) !important;
+}
+
+.template-card,
+.project-card,
+.design-card,
+.workflow-card {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.template-card:hover,
+.project-card:hover,
+.design-card:hover,
+.workflow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--stitch-shadow-strong) !important;
+  border-color: rgba(21,33,58,.26) !important;
+}
+
+input,
+textarea,
+select {
+  border-radius: 16px !important;
+  border: 1px solid rgba(31,41,55,.14) !important;
+  background: rgba(255,255,255,.92) !important;
+}
+label { color: #344054; font-weight: 650; }
+
+.cv-page,
+.a4-page,
+.preview-page,
+.resume-page {
+  box-shadow: 0 30px 90px rgba(16,24,40,.20) !important;
+  border-radius: 10px;
+}
+
+.stitch-command-button {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem 1rem;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--stitch-blue), var(--stitch-violet));
+  box-shadow: 0 18px 44px rgba(21,33,58,.34);
+}
+.stitch-command-palette[hidden] { display: none !important; }
+.stitch-command-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: start center;
+  padding-top: min(10vh, 90px);
+  background: rgba(15,23,42,.38);
+  backdrop-filter: blur(10px);
+}
+.stitch-command-dialog {
+  width: min(680px, calc(100vw - 28px));
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 36px 120px rgba(15,23,42,.34);
+  border: 1px solid rgba(255,255,255,.45);
+  overflow: hidden;
+}
+.stitch-command-head {
+  padding: 1rem;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--stitch-line);
+}
+.stitch-command-head input {
+  width: 100%;
+  border: 0 !important;
+  font-size: 1.05rem;
+  padding: .9rem 1rem;
+  background: #f8fafc !important;
+}
+.stitch-command-list {
+  list-style: none;
+  margin: 0;
+  padding: .75rem;
+  max-height: 420px;
+  overflow: auto;
+}
+.stitch-command-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 1rem;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--stitch-ink);
+}
+.stitch-command-list a:hover,
+.stitch-command-list a:focus { background: #F1F3F6; }
+.stitch-command-list small { color: var(--stitch-muted); }
+.stitch-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 120%);
+  padding: .85rem 1.05rem;
+  color: white;
+  background: rgba(16,24,40,.94);
+  border-radius: 999px;
+  box-shadow: 0 18px 50px rgba(15,23,42,.30);
+  z-index: 120;
+  transition: transform .22s ease;
+}
+.stitch-toast.show { transform: translate(-50%, 0); }
+.stitch-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 140;
+  background: linear-gradient(90deg, var(--stitch-blue), var(--stitch-cyan), var(--stitch-violet));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+body.stitch-compact .card,
+body.stitch-compact .workflow-card,
+body.stitch-compact .panel { border-radius: 16px !important; box-shadow: 0 8px 24px rgba(16,24,40,.10) !important; }
+
+/* Studio list controls need compact rectangular affordances, not global pill buttons. */
+.studio-body .design-picker-tile,
+.studio-body .content-focus-list button,
+.studio-body .content-warning-list button {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Remove focus outline from editable canvas elements to avoid blue frames */
+.inline-canvas-editable:focus,
+.inline-canvas-editable:focus-visible {
+  outline: 2px solid #15213A !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(21,33,58,.16) !important;
+}
+
+.studio-body .design-picker-tile {
+  position: relative;
+  overflow: hidden;
+  background: #f8fbff !important;
+  border-color: #dbe4f2 !important;
+}
+
+.studio-body .design-picker-tile:hover,
+.studio-body .design-picker-tile.active {
+  background: #fff !important;
+  border-color: #8A9AB8 !important;
+  box-shadow: 0 0 0 2px rgba(21,33,58,.12), 0 8px 22px rgba(15,23,42,.08) !important;
+}
+
+.studio-body .design-picker-tile:hover .design-picker-shot,
+.studio-body .design-picker-tile.active .design-picker-shot {
+  border-color: #8A9AB8 !important;
+}
+
+.studio-body .design-picker-shot,
+.studio-body .design-picker-shot .design-mini-preview {
+  border-radius: 6px !important;
+}
+
+.studio-body .content-focus-list button:hover,
+.studio-body .content-warning-list button:hover {
+  transform: none !important;
+  box-shadow: inset 3px 0 0 #15213A, 0 1px 2px rgba(15,23,42,.08) !important;
+}
+
+/* Studio toolbar should sit over the canvas area only, not stretch across the sidebars. */
+body.studio-body {
+  background: #eef2f7 !important;
+}
+
+.studio-body .studio-stylebar {
+  position: fixed !important;
+  top: 64px !important;
+  left: 432px !important;
+  right: 0 !important;
+  z-index: 35 !important;
+  width: auto !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+.studio-body .studio-shell {
+  height: calc(100vh - 64px) !important;
+}
+
+.studio-body .studio-stylebar .stylebar-controls {
+  width: max-content !important;
+  max-width: calc(100% - 28px) !important;
+  min-width: 0 !important;
+  padding: 6px 10px !important;
+  border: 1px solid #dfe4ee !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .08) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 1100px) {
+  .studio-body .studio-stylebar {
+    left: 86px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .studio-body .studio-stylebar {
+    top: 58px !important;
+    left: 8px !important;
+    right: 8px !important;
+  }
+
+  .studio-body .studio-shell {
+    height: calc(100vh - 58px) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .stitch-command-button { right: 14px; bottom: 14px; padding: .75rem .9rem; }
+  .hero,
+  .home-hero,
+  .studio-hero,
+  .gallery-hero,
+  .page-hero { border-radius: 24px !important; }
+  .template-card,
+  .project-card,
+  .design-card { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}
+@media print {
+  .stitch-command-button, .stitch-command-palette, .stitch-toast, .stitch-progress { display: none !important; }
+  body { background: #fff !important; }
+}
+
+
+/* 2026 usability/accessibility refinement */
+:root {
+  --stitch-radius: 16px;
+  --stitch-shadow: 0 8px 24px rgba(16, 24, 40, .08);
+  --stitch-shadow-strong: 0 18px 42px rgba(16, 24, 40, .12);
+}
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed !important; opacity: .58; transform: none !important; }
+:focus-visible { scroll-margin-block: 6rem; }
+@media (max-width: 760px) {
+  .studio-body .studio-shell { min-height: calc(100dvh - 58px); }
+  .studio-body .studio-canvas { min-width: 0; overflow-x: auto; }
+  .studio-body .canvas-stage { min-width: 0; padding: 14px 10px 100px; }
+  .studio-body .studio-panel { max-height: none; }
+  .studio-body .studio-bottom-utility { position: sticky; bottom: 0; z-index: 45; }
+  .studio-body .studio-rail { position: sticky; top: 58px; z-index: 30; }
+}
+@media (max-width: 420px) {
+  .topbar { padding-inline: 12px !important; gap: 8px; }
+  .topbar nav { gap: 4px; }
+  .topbar nav a { padding: 7px 8px; font-size: 12px; }
+  .studio-body .rail-button { min-width: 52px; padding-inline: 5px; }
+}
+
+
+/* Consistent helper text and a clearer canvas-first Studio hierarchy. */
+.field-hint, .editor-canvas-help {
+  margin: 6px 0 12px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.editor-canvas-help {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.hero-description { max-width: 58ch; margin: 12px 0 0; line-height: 1.6; color: inherit; opacity: .92; }
+.rail-button small { font-size: 11px; }
+@media (max-width: 860px) {
+  .studio-body .studio-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(220px, auto) minmax(54dvh, auto);
+    height: auto !important;
+    min-height: 0;
+  }
+  .studio-body .studio-panel { max-height: 44dvh; overflow: auto; overscroll-behavior: contain; }
+  .studio-body .studio-canvas { min-height: 54dvh; min-width: 0; overflow-x: auto; }
+  .studio-body .canvas-stage { min-width: 0; padding: 12px 8px 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .template-card, .project-card, .design-card, .workflow-card, .btn, button { transition: none !important; }
+}
+
+/* Admin CV library: structured management instead of a raw-JSON-first workflow. */
+.admin-library-panel { display: grid; gap: 18px; }
+.admin-library-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-library-toolbar > label { flex: 1 1 300px; min-width: min(100%, 240px); }
+.admin-library-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-library-workspace { display: grid; grid-template-columns: minmax(230px, .8fr) minmax(0, 1.5fr); gap: 16px; min-width: 0; }
+.admin-library-list-panel, .admin-cv-editor-panel { min-width: 0; padding: 14px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; }
+.admin-library-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.admin-library-list { display: grid; gap: 8px; max-height: 470px; overflow: auto; padding-right: 3px; }
+.admin-cv-list-item { display: grid; gap: 5px; width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #172033; text-align: left; cursor: pointer; transition: border-color .16s, background .16s, box-shadow .16s; }
+.admin-cv-list-item:hover { border-color: #8A9AB8; background: #f8fbff; }
+.admin-cv-list-item.selected { border-color: #15213A; background: #F1F3F6; box-shadow: inset 3px 0 #15213A; }
+.admin-cv-list-title { font-weight: 800; line-height: 1.3; }
+.admin-cv-list-subtitle, .admin-cv-list-meta { color: #64748b; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.admin-cv-list-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.admin-cv-default { padding: 2px 7px; border-radius: 999px; background: #E4E8EE; color: #0B1426; font-size: 10px; font-weight: 800; }
+.admin-cv-quick-form { display: grid; gap: 14px; }
+.admin-cv-editor-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-cv-editor-heading h3 { margin: 0; }
+.admin-cv-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.admin-cv-actions { align-items: center; margin-top: 14px; }
+.admin-cv-actions .status-line { flex: 1 1 180px; }
+.admin-cv-empty { padding: 28px 12px; text-align: center; }
+.admin-advanced-json { border-top: 1px solid #e2e8f0; padding-top: 14px; }
+.admin-advanced-json summary { color: #475569; font-size: 13px; font-weight: 800; cursor: pointer; }
+.admin-advanced-json form { display: grid; gap: 12px; margin-top: 14px; }
+.admin-advanced-json textarea { width: 100%; min-height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.admin-library-panel button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* Keep the canvas and controls usable on phones without forcing the desktop editor layout. */
+@media (max-width: 860px) {
+  .studio-body .studio-panel { max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; }
+  .studio-body .studio-canvas { min-width: 0; padding-bottom: 90px; }
+  .studio-body .studio-stylebar .stylebar-controls { max-width: 100%; }
+  .studio-body .studio-bottom-utility { bottom: 8px; left: 8px; right: 8px; width: auto; max-width: none; gap: 7px; padding: 7px 9px; transform: none; }
+  .studio-body .bottom-zoom-control { min-width: 0; flex: 1 1 90px; gap: 6px; }
+  .studio-body .bottom-zoom-slider { width: min(25vw, 110px); }
+  .studio-body #bottomZoomValue { min-width: 42px; font-size: 12px; }
+  .studio-body .bottom-pages-button, .studio-body .bottom-icon-button { min-height: 34px; padding: 4px; font-size: 17px; }
+  .studio-body .bottom-pages-button span:last-child { display: none; }
+}
+@media (max-width: 640px) {
+  .admin-library-workspace { grid-template-columns: minmax(0, 1fr); }
+  .admin-library-list { max-height: 230px; }
+  .admin-cv-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-library-toolbar-actions { width: 100%; }
+  .admin-library-toolbar-actions .btn { flex: 1 1 auto; }
+}
+
+/* Three primary workflows on the home dashboard retain the original CVBuildr palette. */
+@media (min-width: 900px) { body:not(.studio-body):not(.admin-body) .workflow-grid:has(> .workflow-card:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); } }

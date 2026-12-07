@@ -1,0 +1,155 @@
+{
+  "release": "2.6.1",
+  "mode": "real shipped HTML/CSS/JS with mocked same-origin API boundary",
+  "pages": {
+    "studioDesktop": {
+      "layoutMode": "template",
+      "defaultLayoutMode": "template",
+      "papers": 2,
+      "grid": "72px 302px 772px 294px",
+      "inspectorVisible": true,
+      "stylebarPosition": "static",
+      "stylebarInsideInspector": true,
+      "stylebarHeight": 578,
+      "controlsHeight": 578,
+      "stylebarContentFits": true,
+      "contextualToolbarDocked": true,
+      "selectionHiddenInitially": true,
+      "canvasFits": true,
+      "zoom": "0.6",
+      "zoomLabel": "60%",
+      "pageCounter": "1 / 2",
+      "horizontalOverflow": false
+    },
+    "privatePersonalCv": {
+      "selectedId": "mortadha-fullstack",
+      "selectedName": "MORTADHA BOUFAIED",
+      "layerWorkspace": true,
+      "layerRows": 5,
+      "pages": 2,
+      "designActive": false,
+      "itemsActive": true
+    },
+    "templatePageTwo": {
+      "counter": "2 / 2",
+      "activePage": "Page 2",
+      "layerLabels": [
+        "Education",
+        "Projects"
+      ],
+      "pageButtons": 2
+    },
+    "inspectorAlignment": {
+      "selectedBefore": 1,
+      "value": "center",
+      "buttonPressed": "true"
+    },
+    "mobileEdit": {
+      "layoutMode": "template",
+      "currentId": "mortadha-fullstack",
+      "editActive": true,
+      "panelVisible": false,
+      "canvasVisible": true,
+      "inlineEditableCount": 137,
+      "switchVisible": true,
+      "navWrap": "nowrap",
+      "overflow": false
+    },
+    "mobileSiteNav": {
+      "toggleVisible": true,
+      "expanded": "true",
+      "menuVisible": true,
+      "escapeCloses": true
+    },
+    "mobileLayers": {
+      "drawerOpen": true,
+      "panelVisible": true,
+      "scrimVisible": true,
+      "closeWorks": true
+    },
+    "mobilePreview": {
+      "previewActive": true,
+      "layoutMode": "template",
+      "paperCount": 2,
+      "paperWidth": 317,
+      "pageWrapWidth": 317,
+      "stageWidth": 390,
+      "zoom": "0.4",
+      "zoomLabel": "40%",
+      "pageCounter": "1 / 2",
+      "pageLayerButtons": 2,
+      "dockVisible": true,
+      "overflow": false
+    },
+    "mobileInspector": {
+      "inspectorOpen": true,
+      "inspectorLeft": 35,
+      "scrimVisible": true,
+      "dockVisible": true,
+      "closeWorks": true
+    },
+    "gallery": {
+      "cards": 50,
+      "tokensUnique": true,
+      "previewOpens": true,
+      "comparisonCards": 2,
+      "duplicateFavoriteShelfRemoved": true,
+      "quickLauncherHidden": true
+    },
+    "review": {
+      "visibleChecks": 10,
+      "tabs": 4,
+      "disclaimer": true,
+      "score": "86%",
+      "totalChecks": 23,
+      "passedChecks": 19,
+      "attentionChecks": 0,
+      "improveChecks": 4,
+      "countsConsistent": true,
+      "quickLauncherHidden": true,
+      "redFlagChecks": 4,
+      "phraseComparisonResponded": true
+    },
+    "admin": {
+      "sidebarVisible": true,
+      "userSearch": true,
+      "projectSearch": true,
+      "cvManager": true,
+      "kpiContainer": true,
+      "userRows": 1,
+      "quickLauncherHidden": true
+    },
+    "responsive": {
+      "design-gallery.html": {
+        "width": 390,
+        "documentWidth": 390,
+        "noHorizontalOverflow": true,
+        "quickLauncherHidden": true
+      },
+      "review.html": {
+        "width": 390,
+        "documentWidth": 390,
+        "noHorizontalOverflow": true,
+        "quickLauncherHidden": true
+      },
+      "admin.html": {
+        "width": 390,
+        "documentWidth": 390,
+        "noHorizontalOverflow": true,
+        "quickLauncherHidden": true
+      },
+      "studio-768": {
+        "width": 768,
+        "noHorizontalOverflow": true,
+        "pageWrapWidth": 476,
+        "stageWidth": 768,
+        "pageFits": true
+      }
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "assertionsPassed": 51,
+  "assertionsTotal": 51,
+  "status": "PASS"
+}

@@ -1,0 +1,418 @@
+/* =====================================================================
+   CVBuildr theme — "Proof table"
+   The CV page is the hero. The interface is quiet ink on a cool proof-gray
+   surface; one highlighter yellow marks what is selected, current or done.
+   Interface only: CV designs (templates.css) keep their own colors and fonts.
+   ===================================================================== */
+@font-face {
+  font-family: "Bricolage UI";
+  src: url("../assets/fonts/bricolage-var.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Figtree UI";
+  src: url("../assets/fonts/figtree-var.woff2") format("woff2");
+  font-weight: 300 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  --ink: #15213A;          /* text, primary actions */
+  --ink-hover: #0B1426;
+  --graphite: #5A6478;     /* secondary text */
+  --graphite-2: #3B4558;
+  --proof: #EDEFF2;        /* page ground */
+  --proof-2: #F6F7F9;      /* hover / subtle fill */
+  --sheet: #FFFFFF;
+  --rule: #D9DDE4;         /* borders */
+  --rule-strong: #C9CFD9;
+  --mark: #F5E04A;         /* highlighter: selected / current / done */
+  --mark-soft: #FBF3B5;
+  --ok: #1F7A4D;
+  --font-ui: "Figtree UI", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-display: "Bricolage UI", "Figtree UI", "Segoe UI", sans-serif;
+  --sheet-shadow: 0 1px 2px rgba(21, 33, 58, .16), 0 18px 44px -14px rgba(21, 33, 58, .28);
+
+  /* Component tokens */
+  --c-ink: var(--ink); --c-text: var(--graphite-2); --c-muted: var(--graphite);
+  --c-line: var(--rule); --c-soft: var(--proof-2);
+  --c-brand: var(--ink); --c-brand-soft: var(--proof); --c-brand-line: var(--rule-strong);
+  --c-shadow: 0 10px 30px rgba(21, 33, 58, .10);
+  --stitch-blue: var(--ink); --stitch-violet: var(--ink); --stitch-cyan: var(--ink);
+}
+
+/* ---------- Base ---------- */
+html body { font-family: var(--font-ui) !important; color: var(--ink); -webkit-font-smoothing: antialiased; }
+body:not(.studio-body) { background: var(--proof) !important; }
+body:not(.studio-body)::before, body:not(.studio-body)::after { display: none !important; }
+.paper, .paper.editor-paper { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.paper, .cv, .design-mini-preview .paper {
+  --ink: #172033; --muted: #667085; --brand: #2563eb; --brand-strong: #1d4ed8; --brand2: #14b8a6;
+  --accent: #7c3aed; --line: #dfe5ef; --panel: #ffffff; --surface: #eef2f7;
+}
+::selection { background: var(--mark); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 2px !important; box-shadow: 0 0 0 5px var(--mark) !important; }
+
+/* Display type for page titles and panel titles (never inside CV previews) */
+body:not(.studio-body) main :is(h1, h2):not(.paper *):not(.design-mini-preview *):not(.cv *),
+.ui-dialog h2, .empty-state h3, .site-footer .brand b, .topbar .brand b,
+body.studio-body .studio-panel .panel-heading h1, body.studio-body .studio-inspector .inspector-top h2 {
+  font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: -0.025em !important;
+}
+body:not(.studio-body) main h1:not(.paper *):not(.cv *) { letter-spacing: -0.035em !important; line-height: 1 !important; }
+.home-hero-copy h1 { font-size: clamp(42px, 5.6vw, 72px) !important; line-height: .98 !important; }
+/* Eyebrow labels add noise above every heading: hide them, headings carry the hierarchy. */
+body:not(.studio-body) main .eyebrow:not(.paper *) { display: none !important; }
+
+/* ---------- Navbar ---------- */
+body:not(.studio-body) .topbar { background: rgba(237, 239, 242, .92) !important; border-bottom-color: var(--rule) !important; }
+.topbar .brand .logo, .site-footer .brand .logo {
+  position: relative; width: 28px !important; height: 36px !important; border-radius: 3px !important;
+  background: var(--sheet) !important; color: transparent !important; font-size: 0 !important;
+  box-shadow: 0 1px 2px rgba(21,33,58,.2), 0 5px 12px rgba(21,33,58,.12) !important;
+}
+.topbar .brand .logo::before, .site-footer .brand .logo::before {
+  content: ""; position: absolute; left: 5px; right: 5px; top: 6px; height: 4px; background: var(--ink);
+  box-shadow: 0 6px 0 -0.5px var(--mark), 0 11px 0 -1px var(--rule-strong), 0 15px 0 -1px var(--rule-strong);
+}
+.topbar .brand b { font-size: 21px !important; color: var(--ink) !important; }
+.topbar > nav a { color: var(--graphite) !important; font-weight: 500 !important; }
+.topbar > nav a:hover { background: #E2E6EC !important; color: var(--ink) !important; }
+.topbar > nav a.active, .topbar > nav a[aria-current="page"] { background: var(--sheet) !important; color: var(--ink) !important; box-shadow: none !important; font-weight: 600 !important; }
+.topbar > nav #accountNav { border: 1.5px solid var(--rule-strong) !important; border-radius: 10px !important; background: transparent !important; color: var(--ink) !important; box-shadow: none !important; }
+.topbar > nav #accountNav:hover { border-color: var(--ink) !important; background: transparent !important; }
+
+/* ---------- Buttons ---------- */
+body:not(.studio-body) .btn { border: 1.5px solid var(--rule-strong) !important; background: transparent !important; box-shadow: none !important; border-radius: 10px !important; color: var(--ink) !important; }
+body:not(.studio-body) .btn:hover { border-color: var(--ink) !important; background: transparent !important; }
+body:not(.studio-body) .btn.primary { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
+body:not(.studio-body) .btn.primary:hover { background: var(--ink-hover) !important; border-color: var(--ink-hover) !important; }
+body:not(.studio-body) .btn.danger { color: #B42318 !important; }
+
+/* ---------- Surfaces ---------- */
+.workflow-card, .home-cv-card, .template-grid .template-card, .generated-card, .empty-state,
+.auth-card, .admin-sidebar, .gallery-controls, .review-body .panel {
+  border-color: var(--rule) !important; box-shadow: none !important; background: var(--sheet) !important;
+}
+.workflow-card:hover, .home-cv-card:hover { border-color: var(--ink) !important; box-shadow: none !important; transform: none !important; }
+.workflow-icon { background: var(--proof) !important; color: var(--ink) !important; }
+.workflow-link { color: var(--ink) !important; text-decoration: underline; text-underline-offset: 3px; }
+.workflow-card:hover .workflow-link span { margin-left: 0 !important; }
+.hero-points svg { background: var(--mark) !important; color: var(--ink) !important; }
+.home-hero-visual::before { display: none !important; }
+.home-hero-sheet { box-shadow: var(--sheet-shadow) !important; transform: none !important; }
+.home-hero-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.home-hero-badge { border-color: var(--rule) !important; box-shadow: 0 8px 24px rgba(21,33,58,.12) !important; }
+.home-hero-badge svg { background: var(--mark) !important; color: var(--ink) !important; }
+.home-cv-card .design-mini-preview { background: var(--proof) !important; }
+.home-cv-card .design-mini-scaler { box-shadow: var(--sheet-shadow) !important; }
+.site-footer { background: transparent !important; border-top-color: var(--rule) !important; }
+.empty-state { border-style: dashed !important; border-color: var(--rule-strong) !important; }
+.empty-state-icon { background-color: var(--proof) !important; }
+
+/* ---------- Old decorative layers ---------- */
+.stitch-progress { background: var(--ink) !important; height: 2px !important; }
+.dashboard-hero, .gallery-header, .review-hero, .account-hero { background: transparent !important; }
+[class*="hero"]::after { background: none !important; }
+:where(main, section)[class*="shell"] { background: transparent !important; }
+
+/* ---------- Studio ---------- */
+body.studio-body { background: var(--proof) !important; }
+body.studio-body .studio-topbar, body.studio-body .studio-panel, body.studio-body .studio-panel-bar { background: var(--sheet) !important; }
+body.studio-body .studio-rail { background: var(--proof-2) !important; }
+body.studio-body .studio-rail .rail-button.active { background: var(--sheet) !important; color: var(--ink) !important; box-shadow: 0 1px 2px rgba(21,33,58,.12) !important; }
+body.studio-body .studio-rail .rail-button.active::before { background: var(--mark) !important; width: 4px !important; }
+body.studio-body .studio-rail-mark, body.studio-body .studio-rail-head .studio-rail-mark { background: var(--ink) !important; box-shadow: none !important; }
+body.studio-body .studio-top-btn { border-radius: 10px !important; }
+body.studio-body .studio-top-btn.primary { background: var(--ink) !important; }
+body.studio-body .studio-top-btn.primary:hover { background: var(--ink-hover) !important; }
+body.studio-body .canvas-stage, body.studio-body .studio-canvas { background-color: var(--proof) !important; }
+body.studio-body .studio-panel .btn.primary { background: var(--ink) !important; box-shadow: none !important; border-radius: 10px !important; }
+body.studio-body .studio-panel .btn.primary:hover { background: var(--ink-hover) !important; }
+body.studio-body .studio-mobile-dock .mobile-dock-save { background: var(--ink) !important; }
+body.studio-body .canvas-editing-hint { background: var(--mark-soft) !important; border-color: #EFD94A !important; color: var(--ink) !important; }
+body.studio-body .studio-save-chip[data-state="saved"] { background: #E7F4EC !important; color: var(--ok) !important; }
+body.studio-body .studio-panel-dot { background: var(--mark) !important; box-shadow: 0 0 0 3px var(--mark-soft) !important; }
+.studio-bottom-utility .bottom-page-thumb.active { background: var(--mark) !important; color: var(--ink) !important; border-color: #E2CC2E !important; }
+#generatedDesignTiles .design-picker-tile.active, .studio-body .design-picker-tile.active { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--mark) !important; border-color: var(--ink) !important; }
+.inline-canvas-editable:hover { background: rgba(251, 243, 181, .55) !important; outline-color: rgba(21,33,58,.35) !important; }
+.inline-canvas-editable:focus { outline: 2px solid var(--ink) !important; box-shadow: 0 0 0 4px var(--mark) !important; background: #fff !important; }
+.cv [data-edit-target]:hover, .cv-selected-part { outline-color: rgba(21,33,58,.4) !important; }
+body.studio-body .studio-mobile-switch button.active { background: var(--mark-soft) !important; color: var(--ink) !important; border-color: #EFD94A !important; }
+@media print { .inline-canvas-editable:hover, .inline-canvas-editable:focus { background: transparent !important; box-shadow: none !important; outline: 0 !important; } }
+
+/* ---------- Review & gallery marks ---------- */
+.review-check-row:not(.pass) .review-check-action { border-color: var(--ink) !important; background: var(--sheet) !important; color: var(--ink) !important; }
+.gallery-dialog-preview { background: var(--proof) !important; }
+.ui-dialog .btn.primary:not(.danger-fill) { background: var(--ink) !important; border-color: var(--ink) !important; }
+
+/* ---------- Draft cards (Home + Drafts) ---------- */
+.project-recent-card { position: relative; overflow: hidden; padding: 0 !important; border: 1px solid var(--rule) !important; border-radius: 12px !important; background: var(--sheet) !important; box-shadow: none !important; }
+.project-recent-card:hover { border-color: var(--ink) !important; }
+.project-recent-card .design-mini-preview { margin: 0 !important; height: 220px !important; background: var(--proof) !important; border-radius: 0 !important; border-bottom: 1px solid var(--rule) !important; }
+.project-recent-card .design-mini-scaler { position: absolute !important; top: 14px; left: 50%; margin-left: -105mm; transform: scale(.28) !important; transform-origin: top center !important; box-shadow: var(--sheet-shadow); }
+.project-recent-meta { display: grid; gap: 4px; padding: 14px 16px 16px !important; }
+.project-recent-meta strong { color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.35; }
+.project-recent-meta small { color: var(--graphite); font-size: 13px; }
+.project-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.project-card-actions .project-card-open { margin: 0 !important; }
+.project-recent-card .project-card-delete {
+  position: static !important; display: grid !important; place-items: center; width: 36px !important; height: 36px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 9px !important; background: transparent !important; color: var(--graphite) !important; box-shadow: none !important; cursor: pointer;
+}
+.project-recent-card .project-card-delete:hover { background: #FEF3F2 !important; color: #B42318 !important; }
+
+/* ---------- Home hero sheet: show the whole page width ---------- */
+.home-hero-sheet { width: 320px !important; height: 452px !important; }
+.home-hero-sheet .design-mini-preview { overflow: hidden !important; }
+.home-hero-sheet .design-mini-scaler { transform: scale(.403) !important; transform-origin: top left !important; position: absolute !important; left: 0; top: 0; margin: 0 !important; box-shadow: none !important; }
+
+/* =====================================================================
+   Studio Content panel: the form editor is the main way to edit.
+   ===================================================================== */
+:root, body.studio-body { --studio-content-width: 380px !important; }
+body.studio-body #studioTabContent.active { display: flex !important; flex-direction: column; gap: 12px; }
+body.studio-body #studioTabContent > .panel-heading { order: 0; }
+body.studio-body #studioTabContent > label { order: 1; }
+body.studio-body #studioTabContent > .editor-actions-row { order: 2; }
+body.studio-body #studioTabContent > .canvas-editing-hint { order: 3; }
+body.studio-body #studioTabContent > #dynamicEditor { order: 4; }
+body.studio-body #studioTabContent > .draft-projects { order: 5; }
+body.studio-body #studioTabContent > #editorStatus { order: 6; }
+body.studio-body #studioTabContent > .btn.primary.full { order: 7; }
+body.studio-body #studioTabContent > #editorStatus:not(:empty) { font-size: 12px !important; }
+
+/* Show the section forms; the mm position controls live in the Style panel instead. */
+html body.studio-body #studioTabContent #dynamicEditor > .editor-block:not(#blockLayout) { display: block !important; }
+html body.studio-body #studioTabContent #dynamicEditor > #blockLayout { display: none !important; }
+body.studio-body #dynamicEditor { display: grid; gap: 8px; }
+body.studio-body #dynamicEditor > .editor-block {
+  margin: 0 !important; padding: 0 0 12px !important; border: 1px solid var(--rule) !important; border-radius: 12px !important;
+  background: var(--sheet) !important; box-shadow: none !important; overflow: hidden;
+}
+body.studio-body #dynamicEditor > .editor-block > :not(.editor-block-title) { margin-left: 14px !important; margin-right: 14px !important; }
+body.studio-body #dynamicEditor > .editor-block > .editor-block-title {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) 140px; align-items: center; gap: 8px; margin: 0 0 10px !important;
+  padding: 7px 10px !important; border-bottom: 1px solid var(--rule); min-width: 0;
+}
+body.studio-body #dynamicEditor > .editor-block > .editor-block-title h2 { min-width: 0; margin: 0 !important; font-size: 15px !important; font-weight: 700 !important; }
+body.studio-body #dynamicEditor .editor-section-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 34px; padding: 2px 4px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+body.studio-body #dynamicEditor .editor-section-toggle::after {
+  content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--graphite); border-bottom: 2px solid var(--graphite);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s;
+}
+body.studio-body #dynamicEditor .editor-section-toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
+body.studio-body #dynamicEditor .editor-section-toggle:hover { background: var(--proof-2); }
+body.studio-body #dynamicEditor .editor-section-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+body.studio-body #dynamicEditor > .editor-block > .editor-block-title > button[data-action^="add-"] {
+  justify-self: end; flex: 0 0 auto; width: auto !important; min-height: 30px; padding: 4px 9px; border-radius: 8px !important;
+  font-size: 12px; line-height: 1.2; white-space: nowrap;
+}
+body.studio-body #dynamicEditor > .editor-block.is-collapsed { padding-bottom: 0 !important; }
+body.studio-body #dynamicEditor > .editor-block.is-collapsed > .editor-block-title { margin: 0 !important; border-bottom: 0; }
+body.studio-body #dynamicEditor > .editor-block > .editor-block-content[hidden] { display: none !important; }
+body.studio-body #dynamicEditor > .editor-block > .editor-block-content { min-width: 0; }
+body.studio-body #dynamicEditor label { display: grid; gap: 6px; margin-bottom: 10px; color: var(--graphite-2); font-size: 13px; font-weight: 600; }
+body.studio-body #dynamicEditor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea, select) {
+  width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--rule-strong) !important; border-radius: 9px !important;
+  background: #fff !important; color: var(--ink); font: 500 14px/1.45 var(--font-ui); box-shadow: none !important; box-sizing: border-box;
+}
+body.studio-body #dynamicEditor textarea { min-height: 96px; resize: vertical; }
+body.studio-body #dynamicEditor :is(input, textarea, select):focus { outline: none !important; border-color: var(--ink) !important; box-shadow: 0 0 0 3px var(--mark) !important; }
+body.studio-body #dynamicEditor .editor-card, body.studio-body #dynamicEditor .repeat-card, body.studio-body #dynamicEditor fieldset {
+  border: 1px solid var(--rule) !important; border-radius: 10px !important; background: var(--proof-2) !important; padding: 12px !important; margin-bottom: 10px; box-shadow: none !important;
+}
+/* Draft settings are secondary: keep them compact below the form. */
+body.studio-body #studioTabContent > .draft-projects { background: var(--proof-2) !important; }
+/* Wider content panel so the form fields are comfortable. */
+@media (min-width: 1371px) {
+  html body.studio-body:not(.studio-sidebar-collapsed) .studio-shell { grid-template-columns: 72px 380px minmax(400px, 1fr) var(--studio-inspector-width) !important; }
+}
+@media (max-width: 1370px) and (min-width: 861px) {
+  html body.studio-body:not(.studio-sidebar-collapsed) .studio-shell { grid-template-columns: 64px 360px minmax(360px, 1fr) !important; }
+}
+
+/* Form: move up/down as chevrons, remove as a quiet text button */
+body.studio-body #dynamicEditor button[data-action="move-item"] { font-size: 0 !important; width: 32px; height: 32px; display: inline-grid !important; place-items: center; padding: 0 !important; border: 1px solid var(--rule) !important; border-radius: 8px !important; background: #fff !important; color: var(--graphite-2); }
+body.studio-body #dynamicEditor button[data-action="move-item"][data-direction="-1"]::before { content:'';width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat; }
+body.studio-body #dynamicEditor button[data-action="move-item"][data-direction="1"]::before { content:'';width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat; }
+body.studio-body #dynamicEditor button[data-action="move-item"]:disabled { opacity: .35; }
+body.studio-body #dynamicEditor button[data-action^="remove-"] { border-color: transparent !important; background: transparent !important; color: #B42318 !important; box-shadow: none !important; }
+body.studio-body #dynamicEditor button[data-action^="add-"] { width: 100%; border: 1.5px dashed var(--rule-strong) !important; background: transparent !important; color: var(--ink) !important; }
+body.studio-body #dynamicEditor button[data-action^="add-"]:hover { border-color: var(--ink) !important; }
+
+/* =====================================================================
+   Flat refresh (3.5) — light, flat surfaces like a document dashboard:
+   white panels on a cool gray ground, 1px borders, no decorative shadows,
+   small corners (6px controls, 8px containers) and one sky-blue accent.
+   CV previews (.paper / .cv / thumbnails) are never touched.
+   ===================================================================== */
+:root {
+  --ink: #172033;
+  --ink-hover: #0B1426;
+  --graphite: #667085;
+  --graphite-2: #344054;
+  --proof: #F3F6FA;
+  --proof-2: #F7F9FC;
+  --rule: #E3E8EF;
+  --rule-strong: #CDD5DF;
+  --brand: #1677C9;
+  --brand-hover: #125FA3;
+  --brand-soft: #EAF3FC;
+  --brand-line: #BFDBF5;
+  --mark: #D6E9FB;
+  --mark-soft: #EAF3FC;
+  --font-display: var(--font-ui);
+  --sheet-shadow: 0 1px 3px rgba(16, 24, 40, .10);
+  --c-brand: var(--brand); --c-brand-soft: var(--brand-soft); --c-brand-line: var(--brand-line);
+  --c-shadow: none;
+}
+::selection { background: #CFE4FA; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--brand) !important; outline-offset: 2px !important; box-shadow: none !important; }
+
+/* No decorative shadows anywhere in the interface. */
+:is(html, #cvb#cvb#cvb) body *:not(.paper, .paper *, .cv, .cv *, .design-mini-preview *, .design-card-page *, .design-picker-mini-page *, .home-hero-sheet *) { box-shadow: none !important; }
+/* Floating layers keep a light lift so they read above the page. */
+:is(html, #cvb#cvb#cvb#cvb) body :is(.ui-dialog, dialog[open], .studio-bottom-utility, .site-nav-menu, [role="menu"], .toast, .studio-inspector.is-floating) {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px -8px rgba(16, 24, 40, .16) !important;
+}
+:is(html, #cvb#cvb#cvb#cvb) body.studio-body #livePreview .paper.editor-paper,
+:is(html, #cvb#cvb#cvb#cvb) body .home-hero-sheet { box-shadow: 0 1px 3px rgba(16, 24, 40, .10), 0 0 0 1px rgba(16, 24, 40, .04) !important; }
+
+/* Corners: 6px for controls, 8px for containers. */
+:is(html, #cvb#cvb#cvb) body :is(.btn, button, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, .studio-top-btn, .rail-button, .studio-save-chip):not(.paper *, .cv *, .design-mini-preview *) { border-radius: 6px !important; }
+:is(html, #cvb#cvb#cvb) body :is([class*="card"], [class*="tile"], .editor-block, .empty-state, .auth-card, .admin-sidebar, .gallery-controls, .ui-dialog, dialog, details, fieldset, .draft-projects, .studio-bottom-utility, .design-mini-preview, .home-hero-badge, .review-check-row, .panel, .workflow-icon, .status-line, .canvas-editing-hint):not(.paper *, .cv *, .design-mini-preview *, .design-card-page *) { border-radius: 8px !important; }
+:is(html, #cvb#cvb#cvb) body .design-mini-preview { border-radius: 4px !important; }
+
+/* Primary actions: sky blue. Dark navy marks the current place (active nav pill). */
+:is(html, #cvb#cvb) body .btn.primary,
+:is(html, #cvb#cvb) body .studio-top-btn.primary,
+:is(html, #cvb#cvb) body.studio-body .studio-mobile-dock .mobile-dock-save,
+:is(html, #cvb#cvb) body .ui-dialog .btn.primary:not(.danger-fill) { background: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important; }
+:is(html, #cvb#cvb) body .btn.primary:hover,
+:is(html, #cvb#cvb) body .studio-top-btn.primary:hover { background: var(--brand-hover) !important; border-color: var(--brand-hover) !important; }
+:is(html, #cvb#cvb) body:not(.studio-body) .btn { border-width: 1px !important; border-color: var(--rule-strong) !important; background: #fff !important; font-weight: 600 !important; }
+:is(html, #cvb#cvb) body:not(.studio-body) .btn:hover { border-color: #98A2B3 !important; background: var(--proof-2) !important; }
+:is(html, #cvb#cvb) body:not(.studio-body) .btn.primary:hover { background: var(--brand-hover) !important; }
+a:not(.btn):not(.paper *):not(.cv *):not(.topbar a):not(.rail-button) { color: var(--brand); }
+
+/* Navbar: white bar, dark pill for the current page. */
+body:not(.studio-body) .topbar { background: #fff !important; border-bottom: 1px solid var(--rule) !important; backdrop-filter: none !important; }
+.topbar > nav a.active, .topbar > nav a[aria-current="page"] { background: var(--ink) !important; color: #fff !important; border-radius: 999px !important; }
+.topbar > nav a:hover:not(.active):not([aria-current="page"]) { background: var(--proof) !important; border-radius: 999px !important; }
+.topbar > nav #accountNav { border: 1px solid var(--rule-strong) !important; border-radius: 6px !important; }
+.topbar .brand .logo, .site-footer .brand .logo { box-shadow: 0 0 0 1px var(--rule-strong) !important; }
+.topbar .brand .logo::before, .site-footer .brand .logo::before { background: var(--brand); box-shadow: 0 6px 0 -0.5px var(--ink), 0 11px 0 -1px var(--rule-strong), 0 15px 0 -1px var(--rule-strong); }
+
+/* Surfaces */
+.workflow-card:hover, .home-cv-card:hover, .project-recent-card:hover { border-color: var(--brand-line) !important; }
+.hero-points svg, .home-hero-badge svg { background: var(--brand-soft) !important; color: var(--brand) !important; }
+.workflow-icon { background: var(--brand-soft) !important; color: var(--brand) !important; }
+.workflow-link { color: var(--brand) !important; }
+
+/* Studio */
+body.studio-body .studio-rail { background: #fff !important; border-right: 1px solid var(--rule) !important; }
+body.studio-body .studio-rail .rail-button.active { background: var(--brand-soft) !important; color: var(--brand) !important; }
+body.studio-body .studio-rail .rail-button.active::before { display: none !important; }
+body.studio-body .studio-rail .rail-button:hover:not(.active) { background: var(--proof) !important; }
+body.studio-body .studio-rail-mark, body.studio-body .studio-rail-head .studio-rail-mark { background: var(--brand) !important; }
+body.studio-body .studio-panel-dot { background: var(--brand) !important; }
+body.studio-body .canvas-editing-hint { background: var(--brand-soft) !important; border-color: var(--brand-line) !important; }
+.studio-bottom-utility { border: 1px solid var(--rule) !important; }
+.studio-bottom-utility .bottom-page-thumb.active { background: var(--brand) !important; color: #fff !important; border-color: var(--brand) !important; }
+.inline-canvas-editable:hover { background: rgba(214, 233, 251, .6) !important; outline-color: rgba(22, 119, 201, .45) !important; }
+.inline-canvas-editable:focus { outline: 2px solid var(--brand) !important; box-shadow: none !important; }
+body.studio-body .studio-mobile-switch button.active { background: var(--brand-soft) !important; border-color: var(--brand-line) !important; color: var(--brand) !important; }
+body.studio-body #dynamicEditor :is(input, textarea, select):focus { border-color: var(--brand) !important; box-shadow: 0 0 0 3px var(--brand-soft) !important; }
+body.studio-body #dynamicEditor > .editor-block > .editor-block-title h2 { font-weight: 600 !important; }
+body.studio-body .studio-panel .panel-heading h1 { font-weight: 700 !important; letter-spacing: -0.01em !important; }
+.project-recent-card .design-mini-scaler { box-shadow: 0 0 0 1px var(--rule) !important; }
+.home-cv-card .design-mini-scaler { box-shadow: 0 0 0 1px var(--rule) !important; }
+body:not(.studio-body) main :is(h1, h2):not(.paper *):not(.design-mini-preview *):not(.cv *) { letter-spacing: -0.02em !important; }
+
+/* Print only the CV pages. Studio chrome must never leak into PDF output. */
+@media print {
+  @page { size: A4; margin: 0; }
+  body.studio-body.cv-print-export { display: block !important; width: 210mm !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+  body.cv-print-export > *:not(#mainContent),
+  body.cv-print-export #mainContent > *:not(.studio-canvas),
+  body.cv-print-export .studio-canvas > *:not(.canvas-stage),
+  body.cv-print-export .canvas-stage > *:not(.canvas-page-wrap),
+  body.cv-print-export .canvas-page-wrap > *:not(#livePreview),
+  body.cv-print-export #livePreview > *:not(.paper.editor-paper) { display: none !important; }
+  body.studio-body.cv-print-export #mainContent,
+  body.studio-body.cv-print-export .studio-canvas,
+  body.studio-body.cv-print-export .canvas-stage,
+  body.studio-body.cv-print-export .canvas-page-wrap,
+  body.studio-body.cv-print-export #livePreview {
+    display: block !important; position: static !important; width: 210mm !important; min-width: 210mm !important;
+    max-width: 210mm !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important;
+    box-shadow: none !important; transform: none !important; zoom: 1 !important; background: #fff !important;
+  }
+  body.cv-print-export #livePreview { gap: 0 !important; }
+  body.cv-print-export #livePreview > .paper.editor-paper {
+    display: block !important; position: static !important; width: 210mm !important; min-width: 210mm !important;
+    max-width: 210mm !important; height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    box-shadow: none !important; overflow: visible !important; transform: none !important; zoom: 1 !important;
+    break-inside: avoid-page !important; page-break-inside: avoid !important;
+    break-after: page !important; page-break-after: always !important; background: #fff !important;
+  }
+  body.cv-print-export #livePreview > .paper.editor-paper:last-child { break-after: auto !important; page-break-after: auto !important; }
+  body.cv-print-export #livePreview > .paper.editor-paper ~ .paper.editor-paper { break-before: page !important; page-break-before: always !important; }
+  body.cv-print-export #livePreview .paper.editor-paper .cv { min-height: 297mm !important; }
+}
+
+/* ---------- Content tab: populated CV inventory, focused editor, and missing-item suggestions ---------- */
+html body.studio-body #studioTabContent #dynamicEditor > .content-overview-host[hidden],
+html body.studio-body #studioTabContent #dynamicEditor > .content-editor-form[hidden] { display: none !important; }
+html body.studio-body #studioTabContent #dynamicEditor > .content-editor-form:not([hidden]) { display: block !important; }
+body.studio-body #dynamicEditor > .content-overview-host { min-width: 0; }
+body.studio-body .content-overview { display: grid; gap: 20px; }
+body.studio-body .content-overview-section { min-width: 0; }
+body.studio-body .content-overview-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 9px; }
+body.studio-body .content-overview-heading h2 { margin: 0 !important; color: var(--c-ink); font-size: 15px !important; font-weight: 700 !important; }
+body.studio-body .content-overview-heading > span { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--c-soft); color: var(--c-muted); font-size: 11px; font-weight: 700; }
+body.studio-body .content-item-list { display: grid; gap: 7px; }
+body.studio-body .content-item-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 16px; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--c-line); border-radius: 11px; background: var(--sheet); color: var(--c-ink); text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+body.studio-body .content-item-row:hover { border-color: var(--c-brand-line); background: var(--c-brand-soft); transform: translateY(-1px); }
+body.studio-body .content-item-row:focus-visible, body.studio-body .content-suggestion:focus-visible, body.studio-body .content-form-back:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; }
+body.studio-body .content-item-icon, body.studio-body .content-suggestion-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--c-soft); color: var(--c-brand); font-size: 12px; font-weight: 800; }
+body.studio-body .content-item-copy { display: grid; gap: 3px; min-width: 0; }
+body.studio-body .content-item-copy strong { overflow: hidden; color: var(--c-ink); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+body.studio-body .content-item-copy small, body.studio-body .content-suggestion small { display: -webkit-box; overflow: hidden; color: var(--c-muted); font-size: 11px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+body.studio-body .content-item-relation { color: var(--c-brand); font-size: 10px; font-weight: 650; line-height: 1.4; }
+body.studio-body .content-item-chevron { color: var(--c-muted); font-size: 24px; font-weight: 400; line-height: 1; }
+body.studio-body .content-suggestions-section { padding-top: 15px; border-top: 1px solid var(--c-line); }
+body.studio-body .content-suggestions-list { display: grid; gap: 7px; }
+body.studio-body .content-suggestion { display: grid; grid-template-columns: 32px minmax(0, 1fr) 16px; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 10px 11px; border: 1px dashed var(--c-brand-line); border-radius: 10px; background: var(--c-brand-soft); color: var(--c-ink); text-align: left; cursor: pointer; }
+body.studio-body .content-suggestion:hover { border-style: solid; background: var(--sheet); }
+body.studio-body .content-suggestion > span:nth-child(2) { display: grid; gap: 3px; min-width: 0; }
+body.studio-body .content-suggestion strong { color: var(--c-ink); font-size: 12px; font-weight: 700; }
+body.studio-body .content-suggestion.is-optional { border-color: var(--c-line); background: var(--sheet); }
+body.studio-body .content-empty-state, body.studio-body .content-complete-state { margin: 0; padding: 13px; border: 1px dashed var(--c-line); border-radius: 10px; color: var(--c-muted); font-size: 12px; line-height: 1.5; }
+body.studio-body .content-form-back { display: inline-flex; align-items: center; min-height: 34px; margin: 0 14px 8px !important; padding: 5px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--c-brand); font: 650 12px/1.3 var(--font-ui); cursor: pointer; }
+body.studio-body .content-form-back:hover { background: var(--c-brand-soft); }
+body.studio-body .studio-resume-menu-panel .resume-title-field { display: grid; gap: 6px; margin: 0 0 10px; }
+body.studio-body .studio-resume-menu-panel #cvTitle { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--sheet); color: var(--c-ink); font: 500 13px/1.4 var(--font-ui); }
+@media (max-width: 640px) {
+  body.studio-body .content-overview { gap: 16px; }
+  body.studio-body .content-item-row { padding: 10px; }
+  body.studio-body .content-suggestion { padding: 9px; }
+}
+
+/* Primary buttons win over the generic white button rule above. */
+:is(html, #cvb#cvb#cvb) body .btn.primary { background: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important; }
+:is(html, #cvb#cvb#cvb) body .btn.primary:hover { background: var(--brand-hover) !important; border-color: var(--brand-hover) !important; }
+.dash-doc-thumb { cursor: pointer; }
+
+/* When the side panel is collapsed, give the canvas the full desktop grid width. */
+@media (min-width: 861px) {
+  html body.studio-body.studio-sidebar-collapsed .studio-shell {
+    grid-template-columns: 0 0 minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+  }
+}

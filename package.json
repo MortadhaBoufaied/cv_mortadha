@@ -1,0 +1,22 @@
+{
+  "name": "cvbuildr-pro",
+  "version": "3.7.14",
+  "private": true,
+  "description": "CVBuildr Pro 3.7.14: fixed inline font-size by using px units in dropdown and removing calc() from CSS to allow inline styles to override.",
+  "main": "config/server.js",
+  "scripts": {
+    "start": "node config/server.js",
+    "check": "node tools/check-project.js",
+    "test": "node --test tools/tests/*.test.js",
+    "score": "node tools/quality-gate.js",
+    "validate": "npm run check && npm test && npm run score",
+    "manifest": "node tools/package-manifest.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.1",
+    "sanitize-html": "^2.18.2"
+  }
+}
